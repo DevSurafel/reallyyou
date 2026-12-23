@@ -14,6 +14,9 @@ query a: spkey, i: spkey, p: spkey, k: key; event(LinkOfferer(a, i, p, k)) && at
 query a: spkey, i: spkey, p: spkey, k: key; event(LinkAcceptor(a, i, p, k)) && attacker(k) ==> false.
 (* Q5 the relay cannot read request contents *)
 query attacker(secretField).
+(* Q6 what the asked person sees on a link with the other honest device was really asked by it *)
+query r: bitstring; event(Approved(spk(skA), spk(skB), r)) ==> event(Asked(spk(skA), spk(skB), r)).
+query r: bitstring; event(Approved(spk(skB), spk(skA), r)) ==> event(Asked(spk(skB), spk(skA), r)).
 (* Sanity: the protocol can actually complete, so the results above are not vacuous.
    ProVerif reports "not event(...) is false" when the event is reachable. *)
 query r: bitstring; event(Confirmed(spk(skA), spk(skB), r)).

@@ -14,7 +14,7 @@ for n in "${models[@]}"; do
   if ! timeout "${PV_TIMEOUT:-420}" proverif -lib "$lib" "$n.pv" > "out/$n.log" 2>&1; then
     echo "== $n: ProVerif error or timeout"; cut -c1-400 "out/$n.log" | tail -25; fail=1; continue
   fi
-  grep '^RESULT' "out/$n.log" > "out/$n.txt"
+  grep '^RESULT' "out/$n.log" | sed -E 's/_[0-9]+//g' > "out/$n.txt"
   echo "== $n ($(( $(date +%s) - start ))s)"; cat "out/$n.txt"
   [ $update = 1 ] && cp "out/$n.txt" "expected/$n.txt"
   diff -u "expected/$n.txt" "out/$n.txt" || fail=1

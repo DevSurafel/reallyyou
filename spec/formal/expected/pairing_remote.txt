@@ -1,0 +1,11 @@
+RESULT inj-event(Confirmed(a,spk(skB[]),r)) ==> inj-event(Approved(a,spk(skB[]),r)) is true.
+RESULT inj-event(Confirmed(a,spk(skA[]),r)) ==> inj-event(Approved(a,spk(skA[]),r)) is true.
+RESULT event(LinkOfferer(a,i,p,k)) ==> p = i is true.
+RESULT event(LinkAcceptor(a,i,p,k)) ==> p = i is true.
+RESULT not (event(LinkOfferer(a,i,p,k)) && attacker(k)) is true.
+RESULT not (event(LinkAcceptor(a,i,p,k)) && attacker(k)) is true.
+RESULT not attacker(secretField[]) is true.
+RESULT event(Approved(spk(skA[]),spk(skB[]),r)) ==> event(Asked(spk(skA[]),spk(skB[]),r)) is true.
+RESULT event(Approved(spk(skB[]),spk(skA[]),r)) ==> event(Asked(spk(skB[]),spk(skA[]),r)) is true.
+RESULT not event(Confirmed(spk(skA[]),spk(skB[]),r)) cannot be proved.
+RESULT not event(Confirmed(spk(skB[]),spk(skA[]),r)) cannot be proved.
