@@ -18,7 +18,7 @@ One line each: the decision, why, and how to change it. Links are the documentat
 | Backup opens with 12 random BIP-39 words, not a password | No weak passwords, and no slow password hashing on old phones | `exportBackup` in core |
 | Added `bank_detail_change` and `other` request types | The policies in the brief need the first; free-text checks need the second | Spec 5.1 |
 | ProVerif, not Tamarin | Fully automatic for this stateless protocol | `spec/formal/` |
-| `@noble` for P-256, SHA-256 and HKDF, libsodium for the rest | `libsodium-wrappers` has no P-256, HKDF or SHA-256 function in its standard build | `crypto.ts` |
+| `@noble` for P-256, SHA-256 and HKDF, libsodium for the rest | `libsodium-wrappers` has no P-256, HKDF or plain SHA-256 in its standard build | `crypto.ts` |
 
 ## Relay
 

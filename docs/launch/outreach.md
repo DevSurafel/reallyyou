@@ -6,7 +6,7 @@ For Signet, OurPhrase and similar projects. Change the parts in [brackets], and 
 
 Hi [name],
 
-I've been using [Signet], and [the direction-aware words are a detail most apps miss]. They shaped how ReallyYou handles offline words, and our specification credits you.
+[I've been using Signet], and [the direction-aware words are a detail most apps miss]. They shaped how ReallyYou handles offline words, and our specification credits you.
 
 I'm working on something next to what you do: letting a person confirm one exact request ("25,000 to account 4471") with a signature, not only that they are present. It is an open protocol with test vectors, and I'd like it to belong to more than one app.
 
