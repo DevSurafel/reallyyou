@@ -25,11 +25,23 @@ jobs:
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
       - run: npm ci && npm run build -w @reallyyou/core
-      - run: cd app && npx expo prebuild --platform android --no-install
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Reuse the APK when nothing in it changed
+        uses: actions/cache@v4
+        id: apk
+        with:
+          path: /tmp/app-release.apk
+          key: apk-${{ hashFiles('app/src/**', 'app/modules/**', 'app/plugins/**', 'app/assets/**', 'app/*.ts', 'app/*.js', 'app/package.json', 'packages/core/src/**', 'package-lock.json') }}
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: cd app && npx expo prebuild --platform android --no-install
+      - if: steps.apk.outputs.cache-hit != 'true'
+        uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }
       - name: Build a release APK for the emulator
-        run: cd app/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain | tail -60
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          cd app/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain | tail -60
+          cp app/build/outputs/apk/release/app-release.apk /tmp/
       - name: Allow KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -43,11 +55,11 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: app/e2e/run.sh "$GITHUB_WORKSPACE/app/android/app/build/outputs/apk/release/app-release.apk" /tmp/e2e
+          script: app/e2e/run.sh /tmp/app-release.apk /tmp/e2e
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: e2e, path: /tmp/e2e }

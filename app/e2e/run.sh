@@ -8,12 +8,14 @@ node e2e/peer.mjs http://127.0.0.1:8080 "$peer" > "$out/peer.log" 2>&1 & pid=$!
 finish() { code=$?; adb logcat -d -s ReactNativeJS:V AndroidRuntime:E > "$out/app.log" || true; 
   if [ $code != 0 ]; then
     adb exec-out screencap -p > "$out/failure.png" || true
-    adb logcat -d -b crash,main | grep -iE 'reallyyou|FATAL|AndroidRuntime|ReactNative|ExpoModules|libc *:' | tail -80 || true
+    adb logcat -d -b crash,main | grep -iE 'reallyyou|FATAL|AndroidRuntime|ReactNative|ExpoModules' | tail -80 || true
     adb exec-out uiautomator dump /dev/tty | tr '>' '\n' | grep -oE '(text|resource-id)="[^"]+"' | sort | uniq -c | head -40 || true
   fi
   kill $pid || true; cat "$out/peer.log"; grep -h '\[timing\]' "$out/app.log" || true; adb shell locksettings clear --old 1234 || true; exit $code; }
 trap finish EXIT
 adb logcat -c || true
+adb shell settings put global hide_error_dialogs 1 # a slow emulator would cover the app with "Launcher isn't responding"
+adb shell svc power stayon true
 adb shell locksettings set-pin 1234
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
