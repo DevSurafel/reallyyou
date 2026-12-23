@@ -21,7 +21,6 @@ equation forall x: exponent, y: exponent; exp(exp(g, x), y) = exp(exp(g, y), x).
 fun spk(sskey): spkey.
 fun sign(bitstring, sskey): bitstring.
 reduc forall m: bitstring, k: sskey; checksign(sign(m, k), spk(k)) = m.
-reduc forall m: bitstring, k: sskey; getmess(sign(m, k)) = m.
 
 (* SHA-256, commitment, HKDF *)
 fun H(bitstring): bitstring.
@@ -33,10 +32,9 @@ fun hkdf_dir(key, spkey): key.
 fun aead(bitstring, key, bitstring): bitstring.
 reduc forall m: bitstring, k: key, n: bitstring; aead_open(aead(m, k, n), k, n) = m.
 
-(* libsodium sealed box: ephemeral DH, key bound to both public keys *)
-fun kseal(G, G, G): key.
-fun sbox(bitstring, key): bitstring.
-reduc forall m: bitstring, k: key; sbox_open(sbox(m, k), k) = m.
+(* libsodium sealed box, as randomised public-key encryption to an X25519 key *)
+fun seal(bitstring, G, bitstring): bitstring.
+reduc forall m: bitstring, x: exponent, r: bitstring; unseal(seal(m, exp(g, x), r), x) = m.
 
 free skA, skB: sskey [private].
 

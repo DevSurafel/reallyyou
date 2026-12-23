@@ -11,7 +11,7 @@ for n in "${models[@]}"; do
   lib=common.pvl
   [ "$n" = neg_unbound_answer ] && lib=neg_common_unbound.pvl
   start=$(date +%s)
-  if ! timeout "${PV_TIMEOUT:-900}" proverif -lib "$lib" "$n.pv" > "out/$n.log" 2>&1; then
+  if ! timeout "${PV_TIMEOUT:-420}" proverif -lib "$lib" "$n.pv" > "out/$n.log" 2>&1; then
     echo "== $n: ProVerif error or timeout"; cut -c1-400 "out/$n.log" | tail -25; fail=1; continue
   fi
   grep '^RESULT' "out/$n.log" > "out/$n.txt"

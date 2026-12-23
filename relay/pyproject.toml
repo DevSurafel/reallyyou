@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reallyyou-relay"
+version = "0.1.0"
+description = "ReallyYou relay: stores encrypted blobs for up to 24 hours and sends wake-up pushes"
+license = "AGPL-3.0-only"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.34", "httpx[http2]>=0.28", "pyjwt[crypto]>=2.10", "google-auth>=2.38", "requests>=2.32"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.9", "mypy>=1.14"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["relay"]
+
+[tool.ruff]
+line-length = 150
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ASYNC"]
+
+[tool.mypy]
+strict = true
+packages = ["relay"]
+[[tool.mypy.overrides]]
+module = ["google.*"]
+ignore_missing_imports = true
+follow_untyped_imports = false
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+addopts = "--cov=relay --cov-fail-under=90"
+testpaths = ["tests"]

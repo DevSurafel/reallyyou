@@ -37,3 +37,17 @@ jobs:
         with: { fetch-depth: 0 }
       - name: No key material in the repository
         run: "! git grep -nE -- '-----BEGIN ([A-Z]+ )?PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xox[abprs]-[0-9]' -- ':!.github'"
+  relay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e python -e "relay[dev]"
+      - run: cd relay && ruff check . && mypy && pytest -q
+      - name: Docker Compose, with a real pairing and check through it
+        run: |
+          cd relay && docker compose up -d --build --wait && cd ..
+          python relay/scripts/smoke.py http://127.0.0.1:8080
+      - if: failure()
+        run: cd relay && docker compose logs
