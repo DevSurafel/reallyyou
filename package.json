@@ -1,0 +1,10 @@
+{
+  "name": "reallyyou-monorepo",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSES.md",
+  "workspaces": ["packages/*", "app", "demo"],
+  "scripts": {
+    "build": "npm run build -w @reallyyou/core && npm run build -w @reallyyou/widget",
+    "test": "npm test -w @reallyyou/core"
+  }
+}

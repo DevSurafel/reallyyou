@@ -7,17 +7,17 @@ on:
     paths: ["spec/formal/**", ".github/workflows/formal.yml"]
 permissions:
   contents: read
+concurrency:
+  group: formal-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  proverif:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         id: pv
-        with:
-          path: ~/proverif-bin
-          key: proverif-2.05-ubuntu24
+        with: { path: ~/proverif-bin, key: proverif-2.05-ubuntu24 }
       - if: steps.pv.outputs.cache-hit != 'true'
         name: Build ProVerif 2.05 from the official opam package
         run: |
@@ -27,5 +27,19 @@ jobs:
           eval "$(opam env --switch=pv)"
           opam install -y proverif.2.05
           mkdir -p ~/proverif-bin && cp "$(which proverif)" ~/proverif-bin/
-      - run: echo "$HOME/proverif-bin" >> "$GITHUB_PATH"
-      - run: spec/formal/run.sh
+      - if: steps.pv.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: ~/proverif-bin, key: proverif-2.05-ubuntu24 }
+  prove:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [pairing_qr, pairing_remote, link_secret_leak, neg_remote_no_code, neg_unbound_answer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: ~/proverif-bin, key: proverif-2.05-ubuntu24, fail-on-cache-miss: true }
+      - run: PATH="$HOME/proverif-bin:$PATH" spec/formal/run.sh ${{ matrix.model }}

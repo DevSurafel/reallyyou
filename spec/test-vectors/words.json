@@ -1,0 +1,114 @@
+{
+  "link_secret": "FL-_kOtz7xt9Bez4bvVZIXZ2SZ1GhhrFTMIlLqDPwX8",
+  "step": 60,
+  "cases": [
+    {
+      "time": 0,
+      "speaker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+      "words": [
+        "veteran",
+        "obscure",
+        "gloom"
+      ]
+    },
+    {
+      "time": 0,
+      "speaker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+      "words": [
+        "alcohol",
+        "license",
+        "minimum"
+      ]
+    },
+    {
+      "time": 59,
+      "speaker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+      "words": [
+        "veteran",
+        "obscure",
+        "gloom"
+      ]
+    },
+    {
+      "time": 59,
+      "speaker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+      "words": [
+        "alcohol",
+        "license",
+        "minimum"
+      ]
+    },
+    {
+      "time": 60,
+      "speaker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+      "words": [
+        "habit",
+        "work",
+        "cushion"
+      ]
+    },
+    {
+      "time": 60,
+      "speaker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+      "words": [
+        "today",
+        "fitness",
+        "wage"
+      ]
+    },
+    {
+      "time": 1766480000,
+      "speaker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+      "words": [
+        "card",
+        "few",
+        "drift"
+      ]
+    },
+    {
+      "time": 1766480000,
+      "speaker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+      "words": [
+        "wrist",
+        "umbrella",
+        "glow"
+      ]
+    },
+    {
+      "time": 1766480060,
+      "speaker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+      "words": [
+        "hour",
+        "mansion",
+        "twist"
+      ]
+    },
+    {
+      "time": 1766480060,
+      "speaker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+      "words": [
+        "electric",
+        "visual",
+        "rain"
+      ]
+    },
+    {
+      "time": 4102444800,
+      "speaker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+      "words": [
+        "hockey",
+        "surge",
+        "pen"
+      ]
+    },
+    {
+      "time": 4102444800,
+      "speaker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+      "words": [
+        "neither",
+        "muscle",
+        "harvest"
+      ]
+    }
+  ]
+}

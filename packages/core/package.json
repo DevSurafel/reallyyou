@@ -1,0 +1,26 @@
+{
+  "name": "@reallyyou/core",
+  "version": "0.1.0",
+  "description": "ReallyYou protocol: pairing, request-bound checks, rotating words and receipts",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "src"],
+  "sideEffects": false,
+  "repository": { "type": "git", "url": "git+https://github.com/DevSurafel/reallyyou.git", "directory": "packages/core" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage",
+    "vectors": "npm run build && node scripts/generate-vectors.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "@scure/bip39": "^2.5.0",
+    "canonicalize": "^5.1.0",
+    "libsodium-wrappers": "^0.9.0"
+  },
+  "devDependencies": { "@types/node": "^22", "@vitest/coverage-v8": "^5.1.2", "typescript": "^7.1.2", "vitest": "^5.1.2" }
+}
