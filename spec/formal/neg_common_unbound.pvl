@@ -74,7 +74,9 @@ let Asked_(skme: sskey, pkpeer: spkey, ls: key) =
 (* A request whose content must stay hidden from the relay. *)
 let SecretAsker(pkme: spkey, pkpeer: spkey, ls: key) =
   new nonce: bitstring; new n: bitstring;
-  out(c, (n, aead((T_REQ, pkme, pkpeer, secretField, nonce), hkdf_dir(ls, pkme), n))).
+  let req = (T_REQ, pkme, pkpeer, secretField, nonce) in
+  event Asked(pkme, pkpeer, req);
+  out(c, (n, aead(req, hkdf_dir(ls, pkme), n))).
 
 let Use(skme: sskey, pkpeer: spkey, ls: key) =
   (!Asker(spk(skme), pkpeer, ls)) | (!Asked_(skme, pkpeer, ls)).
