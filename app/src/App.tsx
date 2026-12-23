@@ -1,5 +1,4 @@
 import * as Linking from "expo-linking";
-import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -21,7 +20,6 @@ export function App() {
     <SafeAreaProvider>
       <NavProvider>
         <SessionProvider>
-          <StatusBar style="auto" />
           <Router />
         </SessionProvider>
       </NavProvider>

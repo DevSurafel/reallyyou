@@ -13,6 +13,6 @@ appId: org.reallyyou.app
 - tapOn: { id: field-payee }
 - inputText: ${PAYEE}
 - pressKey: Enter # closes the keyboard
-- takeScreenshot: 4-form
+- takeScreenshot: ${SHOT}
 - scrollUntilVisible: { element: { id: send } }
 - tapOn: { id: send }

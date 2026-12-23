@@ -4,7 +4,7 @@ appId: org.reallyyou.app
 - assertVisible: { id: safety-code, text: "${CODE}|${SPELLED}" }
 - tapOn: { id: same }
 - extendedWaitUntil: { visible: { id: check }, timeout: 20000 }
-- runFlow: { file: money.yaml, env: { PAYEE: "account ending 4471" } }
+- runFlow: { file: money.yaml, env: { PAYEE: "account ending 4471", SHOT: 4-form } }
 - extendedWaitUntil: { visible: { id: status-confirmed }, timeout: 30000 }
 - takeScreenshot: 5-confirmed
 - tapOn: { id: receipt }
@@ -13,12 +13,20 @@ appId: org.reallyyou.app
 - tapOn: { id: back }
 - scrollUntilVisible: { element: { id: done } }
 - tapOn: { id: done }
-- runFlow: { file: money.yaml, env: { PAYEE: "DENY account" } }
+- runFlow: { file: money.yaml, env: { PAYEE: "DENY account", SHOT: 4-form-deny } }
 - extendedWaitUntil: { visible: { id: status-denied }, timeout: 30000 }
 - takeScreenshot: 7-denied
 - scrollUntilVisible: { element: { id: done } }
 - tapOn: { id: done }
-- runFlow: { file: money.yaml, env: { PAYEE: "SILENT account" } }
+# Two more, for timing. The other phone shows at most five requests in ten minutes, so this uses the full allowance.
+- repeat:
+    times: 2
+    commands:
+      - runFlow: { file: money.yaml, env: { PAYEE: "account ending 4471", SHOT: 4-form-again } }
+      - extendedWaitUntil: { visible: { id: status-confirmed }, timeout: 30000 }
+      - scrollUntilVisible: { element: { id: done } }
+      - tapOn: { id: done }
+- runFlow: { file: money.yaml, env: { PAYEE: "SILENT account", SHOT: 4-form-silent } }
 - extendedWaitUntil: { visible: { id: status-waiting }, timeout: 30000 }
 - assertNotVisible: { id: status-confirmed }
 - takeScreenshot: 8-waiting

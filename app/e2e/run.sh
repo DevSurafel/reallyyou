@@ -5,16 +5,17 @@ set -euo pipefail
 apk=$1; out=$(mkdir -p "$2" && cd "$2" && pwd); cd "$(dirname "$0")/.."
 peer=$out/peer; rm -rf "$peer"
 node e2e/peer.mjs http://127.0.0.1:8080 "$peer" http://10.0.2.2:8080 > "$out/peer.log" 2>&1 & pid=$!
-finish() { code=$?; adb logcat -d -s ReactNativeJS:V AndroidRuntime:E > "$out/app.log" || true; 
+finish() { code=$?
   if [ $code != 0 ]; then
     adb exec-out screencap -p > "$out/failure.png" || true
     adb logcat -d -b crash,main | grep -v 'Skipping invisible' | grep -iE 'reallyyou|FATAL|AndroidRuntime|ReactNative|ExpoModules' | tail -80 || true
     adb exec-out uiautomator dump /dev/tty | tr '>' '\n' | grep -oE '(text|resource-id)="[^"]+"' | sort | uniq -c | head -40 || true
   fi
   find "$out/maestro" "$HOME/.maestro/tests" -name '[0-9]*-*.png' -exec cp {} "$out/shots/" \; 2>/dev/null || true
-  kill $pid || true; cat "$out/peer.log"; grep -h '\[timing\]' "$out/app.log" || true; adb shell locksettings clear --old 1234 || true; exit $code; }
-trap finish EXIT
+  kill $pid $log || true; cat "$out/peer.log"; grep -h '\[timing\]' "$out/app.log" || true; adb shell locksettings clear --old 1234 || true; exit $code; }
+log=; trap finish EXIT
 adb logcat -c || true
+adb logcat -s ReactNativeJS:V AndroidRuntime:E > "$out/app.log" & log=$! # streamed: the buffer is too small for a whole run
 adb shell settings put global hide_error_dialogs 1 # a slow emulator would cover the app with "Launcher isn't responding"
 adb shell svc power stayon true
 adb shell locksettings set-pin 1234

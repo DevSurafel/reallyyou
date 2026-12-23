@@ -1,3 +1,4 @@
+import { StatusBar } from "expo-status-bar";
 import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, type TextInputProps, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,6 +16,7 @@ export function Screen({ title, children, back = true, tone, footer }: { title?:
   const onTone = tone ? "#FFFFFF" : color.ink;
   return (
     <View style={[s.screen, { paddingTop: inset.top, backgroundColor: tone ?? color.page }]}>
+      <StatusBar style={tone ? "light" : "dark"} />
       {back && (
         <Pressable accessibilityRole="button" onPress={nav.back} style={s.back} hitSlop={8} testID="back">
           <Text style={[s.backText, { color: tone ? "#FFFFFF" : color.brand }]}>‹ {t("back")}</Text>
