@@ -45,6 +45,18 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci && npm run build -w @reallyyou/core
       - run: cd app && npx tsc --noEmit && npx jest --ci
+  sdk-demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm ci && npm run build && pip install ./relay
+      - run: npm test -w @reallyyou/server
+      - run: npm run e2e -w @reallyyou/demo
+      - run: npm audit --omit=dev --workspace @reallyyou/core --workspace @reallyyou/server --workspace @reallyyou/widget
   relay:
     runs-on: ubuntu-24.04
     steps:
