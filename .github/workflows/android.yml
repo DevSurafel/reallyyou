@@ -26,7 +26,7 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
       - run: npm ci && npm run build -w @reallyyou/core
       - name: Reuse the APK when nothing in it changed
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         id: apk
         with:
           path: /tmp/app-release.apk
@@ -42,6 +42,9 @@ jobs:
           set -o pipefail
           cd app/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain | tail -60
           cp app/build/outputs/apk/release/app-release.apk /tmp/
+      - if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: /tmp/app-release.apk, key: "${{ steps.apk.outputs.cache-primary-key }}" }
       - name: Allow KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

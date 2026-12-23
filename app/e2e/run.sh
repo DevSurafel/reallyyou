@@ -11,6 +11,7 @@ finish() { code=$?; adb logcat -d -s ReactNativeJS:V AndroidRuntime:E > "$out/ap
     adb logcat -d -b crash,main | grep -iE 'reallyyou|FATAL|AndroidRuntime|ReactNative|ExpoModules' | tail -80 || true
     adb exec-out uiautomator dump /dev/tty | tr '>' '\n' | grep -oE '(text|resource-id)="[^"]+"' | sort | uniq -c | head -40 || true
   fi
+  find "$out/maestro" "$HOME/.maestro/tests" -name '[0-9]*-*.png' -exec cp {} "$out/shots/" \; 2>/dev/null || true
   kill $pid || true; cat "$out/peer.log"; grep -h '\[timing\]' "$out/app.log" || true; adb shell locksettings clear --old 1234 || true; exit $code; }
 trap finish EXIT
 adb logcat -c || true
@@ -23,11 +24,12 @@ adb shell settings put global animator_duration_scale 0
 adb install -r "$apk"
 wait_file() { for _ in $(seq 60); do [ -s "$1" ] && return; sleep 1; done; echo "missing $1"; return 1; }
 wait_file "$peer/invite.txt"
-flow() { f=$1; shift; maestro test -e SHOTS="$out/shots" "$@" ".maestro/$f"; }
+flow() { f=$1; shift; maestro test --test-output-dir "$out/maestro" "$@" ".maestro/$f"; }
 mkdir -p "$out/shots"
 flow 1-pair.yaml -e INVITE="$(cat "$peer/invite.txt")"
 wait_file "$peer/code.txt"
-flow 2-check.yaml -e CODE="$(cat "$peer/code.txt")"
+code=$(cat "$peer/code.txt")
+flow 2-check.yaml -e CODE="$code" -e SPELLED="$(echo -n "$code" | sed 's/./& /g; s/ $//')"
 touch "$peer/ask"
 flow 3-answer.yaml
 wait_file "$peer/asked.txt"

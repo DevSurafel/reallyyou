@@ -1,24 +1,25 @@
 appId: org.reallyyou.app
 ---
-- assertVisible: { id: safety-code, text: "${CODE}" }
+# The same code as on the other phone. Screen readers get it digit by digit.
+- assertVisible: { id: safety-code, text: "${CODE}|${SPELLED}" }
 - tapOn: { id: same }
 - extendedWaitUntil: { visible: { id: check }, timeout: 20000 }
 - runFlow: { file: money.yaml, env: { PAYEE: "account ending 4471" } }
 - extendedWaitUntil: { visible: { id: status-confirmed }, timeout: 30000 }
-- takeScreenshot: ${SHOTS}/5-confirmed
+- takeScreenshot: 5-confirmed
 - tapOn: { id: receipt }
-- extendedWaitUntil: { visible: "account ending 4471", timeout: 10000 }
-- takeScreenshot: ${SHOTS}/6-receipt
+- extendedWaitUntil: { visible: ".*account ending 4471.*", timeout: 10000 }
+- takeScreenshot: 6-receipt
 - tapOn: { id: back }
 - scrollUntilVisible: { element: { id: done } }
 - tapOn: { id: done }
 - runFlow: { file: money.yaml, env: { PAYEE: "DENY account" } }
 - extendedWaitUntil: { visible: { id: status-denied }, timeout: 30000 }
-- takeScreenshot: ${SHOTS}/7-denied
+- takeScreenshot: 7-denied
 - scrollUntilVisible: { element: { id: done } }
 - tapOn: { id: done }
 - runFlow: { file: money.yaml, env: { PAYEE: "SILENT account" } }
 - extendedWaitUntil: { visible: { id: status-waiting }, timeout: 30000 }
 - assertNotVisible: { id: status-confirmed }
-- takeScreenshot: ${SHOTS}/8-waiting
+- takeScreenshot: 8-waiting
 - tapOn: { id: back }

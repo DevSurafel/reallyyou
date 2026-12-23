@@ -5,14 +5,14 @@ appId: org.reallyyou.app
 - tapOn: { id: type-money_transfer }
 - tapOn: { id: field-amount }
 - inputText: "25000"
-- hideKeyboard
+- pressKey: Enter # closes the keyboard
 - tapOn: { id: field-currency }
 - eraseText
 - inputText: ETB
-- hideKeyboard
+- pressKey: Enter # closes the keyboard
 - tapOn: { id: field-payee }
 - inputText: ${PAYEE}
-- hideKeyboard
-- takeScreenshot: ${SHOTS}/4-form
+- pressKey: Enter # closes the keyboard
+- takeScreenshot: 4-form
 - scrollUntilVisible: { element: { id: send } }
 - tapOn: { id: send }
