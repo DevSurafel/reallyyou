@@ -1,0 +1,28 @@
+name: ios
+# macOS minutes are expensive on private repositories, so this runs only when native iOS code or the config changes.
+on:
+  push:
+    branches: [main, "phase-*"]
+    paths: ["app/modules/**/ios/**", "app/app.config.ts", "app/plugins/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build -w @reallyyou/core
+      - run: cd app && npx expo prebuild --platform ios --no-install && cd ios && pod install
+      - name: Compile for the simulator (unsigned)
+        run: |
+          cd app/ios && set -o pipefail
+          xcodebuild -workspace ReallyYou.xcworkspace -scheme ReallyYou -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build > /tmp/x.log 2>&1 || (grep -E 'error:|warning: .*ReallyYou' /tmp/x.log | head -40; tail -40 /tmp/x.log; exit 1)
+          tail -3 /tmp/x.log

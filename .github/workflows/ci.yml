@@ -1,0 +1,83 @@
+name: ci
+on:
+  push:
+    branches: [main, "phase-*"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core-ts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w @reallyyou/core
+      - run: npm test -w @reallyyou/core
+      - name: Core must also work without WebAssembly (as in Hermes)
+        run: node --jitless packages/core/scripts/smoke.mjs
+  core-py:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix: { python: ["3.11", "3.13"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e "python[dev]"
+      - run: cd python && ruff check . && mypy && pytest -q
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: No key material in the repository
+        run: "! git grep -nE -- '-----BEGIN ([A-Z]+ )?PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xox[abprs]-[0-9]' -- ':!.github'"
+  app:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build -w @reallyyou/core
+      - run: cd app && npx tsc --noEmit && npx jest --ci
+  sdk-demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm ci && npm run build && pip install ./relay
+      - run: npm test -w @reallyyou/server
+      - run: npm run e2e -w @reallyyou/demo
+      - run: npm audit --omit=dev --workspace @reallyyou/core --workspace @reallyyou/server --workspace @reallyyou/widget
+  relay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e python -e "relay[dev]"
+      - run: cd relay && ruff check . && mypy && pytest -q
+      - name: Docker Compose, with a real pairing and check through it
+        run: |
+          cd relay && docker compose up -d --build --wait && cd ..
+          python relay/scripts/smoke.py http://127.0.0.1:8080
+      - if: failure()
+        run: cd relay && docker compose logs
+  org:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e "python[dev]" -e relay -e "org[dev]"
+      - run: cd org && ruff check . && mypy && pytest -q
+      - run: python org/demo/run.py
+      - run: docker build -f org/Dockerfile .

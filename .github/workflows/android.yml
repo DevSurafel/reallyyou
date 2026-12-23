@@ -1,0 +1,73 @@
+name: android
+on:
+  push:
+    branches: [main, "phase-*"]
+    paths: ["app/**", "packages/core/src/**", "relay/relay/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env: { REALLYYOU_RELAY_URL: "http://10.0.2.2:8080", REALLYYOU_TIMING: "1", CI: "1", MAESTRO_CLI_NO_ANALYTICS: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+      - run: npm ci && npm run build -w @reallyyou/core
+      - name: Reuse the APK when nothing in it changed
+        uses: actions/cache/restore@v4
+        id: apk
+        with:
+          path: /tmp/app-release.apk
+          key: apk-${{ hashFiles('app/src/**', 'app/modules/**', 'app/plugins/**', 'app/assets/**', 'app/*.ts', 'app/*.js', 'app/package.json', 'packages/core/src/**', 'package-lock.json') }}
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: cd app && npx expo prebuild --platform android --no-install
+      - if: steps.apk.outputs.cache-hit != 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - name: Build a release APK for the emulator
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          cd app/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain | tail -60
+          cp app/build/outputs/apk/release/app-release.apk /tmp/
+      - if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: /tmp/app-release.apk, key: "${{ steps.apk.outputs.cache-primary-key }}" }
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install Maestro
+        run: curl -Ls https://get.maestro.mobile.dev | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Start the relay
+        run: |
+          pip install -q ./relay
+          RELAY_DATABASE=/tmp/relay.db nohup uvicorn --factory relay.app:create_app --port 8080 --no-access-log > /tmp/relay.log 2>&1 &
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: app/e2e/run.sh /tmp/app-release.apk /tmp/e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e, path: /tmp/e2e }
+      - name: Publish screenshots to a branch when asked to in the commit message
+        if: always() && contains(github.event.head_commit.message, '[shots]')
+        run: |
+          cd /tmp/e2e && rm -rf peer && git init -q -b e2e-screenshots && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "E2E output of $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" e2e-screenshots

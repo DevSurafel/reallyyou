@@ -1,0 +1,20 @@
+// Full pairing and check with WebAssembly removed: Hermes has none, so libsodium falls back to JavaScript.
+import { createRequire } from "node:module";
+import { registerHooks } from "node:module";
+delete globalThis.WebAssembly;
+const cjs = createRequire(import.meta.url).resolve("libsodium-wrappers");
+registerHooks({ resolve: (s, c, next) => (s === "libsodium-wrappers" ? { url: "file://" + cjs, shortCircuit: true } : next(s, c)) });
+const ry = await import("../dist/index.js");
+await ry.ready();
+const [a, b] = [ry.SoftwareSigner.generate(), ry.SoftwareSigner.generate("ed25519")];
+const addr = { relay: "https://r.test", mailbox: ry.b64u(ry.randomBytes(32)) };
+const o = ry.createOffer("in_person", a.publicKey, addr, 1000);
+const acc = await ry.acceptOffer(o.offer, b, addr, 1001);
+const reply = ry.openSealed(o.ek, ry.sealMessage(o.offer.ek, { t: "pair_accept", ...acc.message }));
+const c = await ry.confirmAccept(o, reply, a, 1002);
+const link = ry.completeAccept(acc.state, c.message);
+if (link.secret !== c.result.secret) throw new Error("link mismatch");
+const r = ry.buildRequest({ type: "presence" }, ry.fingerprint(a.publicKey), ry.fingerprint(b.publicKey), 1003);
+const s = await ry.signAnswer(r, "yes", b, 1004);
+if (ry.verifyAnswer(r, s, b.publicKey) !== "yes") throw new Error("not confirmed");
+console.log("ok without WebAssembly:", typeof globalThis.WebAssembly);

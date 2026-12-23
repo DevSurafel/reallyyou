@@ -1,0 +1,26 @@
+# Who may do what. Copy to policy.yaml.
+admins:            # may pair people. Slack member IDs (U...) or Telegram user IDs
+  - U0ADMIN01
+members:           # Telegram only: anyone can write to a bot, so list who may use it, with the name approvers will see
+  123456789: Dana (accounts)
+log:               # optional: outcomes are also posted here
+  slack_channel: C0FINANCE
+  telegram_chat: -1001234567890
+expires_minutes: 10
+
+rules:
+  - name: Large payments
+    type: money_transfer
+    currency: USD
+    above: 10000
+    approvers: [cfo, ceo]
+    approvals: 1
+  - name: Bank detail changes
+    type: bank_detail_change
+    approvers: [cfo, ceo, controller]
+    approvals: 2
+
+# Payments in a currency with no rule above are checked as if they were large.
+other_currencies:
+  approvers: [cfo, ceo]
+  approvals: 1

@@ -1,0 +1,14 @@
+{
+  "name": "@reallyyou/server",
+  "version": "0.1.0",
+  "description": "Ask an account owner's trusted contact to confirm one exact action, from your Node.js server",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "src"],
+  "scripts": { "build": "tsc -p tsconfig.json", "test": "vitest run" },
+  "dependencies": { "@reallyyou/core": "0.1.0" },
+  "devDependencies": { "@types/node": "^22", "typescript": "^7.1.2", "vitest": "^5.1.2" }
+}

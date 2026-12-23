@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reallyyou-org"
+version = "0.1.0"
+description = "ReallyYou for small organisations: Slack app, Telegram bot and approval policies"
+license = "AGPL-3.0-only"
+requires-python = ">=3.11"
+dependencies = ["reallyyou-py", "fastapi>=0.115", "uvicorn>=0.34", "httpx>=0.28", "slack-sdk>=3.34", "pyyaml>=6", "python-multipart>=0.0.18"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.9", "mypy>=1.14", "types-PyYAML"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["reallyyou_org"]
+
+[tool.ruff]
+line-length = 180
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+strict = true
+packages = ["reallyyou_org"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=reallyyou_org --cov-fail-under=85"
+testpaths = ["tests"]

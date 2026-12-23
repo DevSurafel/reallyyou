@@ -1,0 +1,27 @@
+{
+  "note": "Public test keys. Never use them for anything else.",
+  "alice": {
+    "secret": "AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA",
+    "public": {
+      "alg": "p256",
+      "pk": "AlFcPW6545a5BNP-yn9U_c0MwemXvzddylFa0KbDtANf"
+    },
+    "fingerprint": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4"
+  },
+  "bob": {
+    "secret": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8",
+    "public": {
+      "alg": "ed25519",
+      "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+    },
+    "fingerprint": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA"
+  },
+  "carol": {
+    "secret": "gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp8",
+    "public": {
+      "alg": "p256",
+      "pk": "AhNQM4lDbDjIyxo4FWnXLcsBuzuZ0QXYH_vbDioV9xoN"
+    },
+    "fingerprint": "k4N4PGM_sJZ1iyUdFtBfreyFkUXO5alRS8pUD9fIcdE"
+  }
+}

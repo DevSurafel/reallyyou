@@ -1,0 +1,20 @@
+appId: org.reallyyou.app
+---
+- launchApp: { clearState: true, permissions: { all: allow } }
+- extendedWaitUntil: { visible: { id: setup }, timeout: 60000 }
+- takeScreenshot: 1-welcome
+- tapOn: { id: setup }
+- extendedWaitUntil: { visible: { id: add }, timeout: 20000 }
+- takeScreenshot: 2-home
+- openLink: ${INVITE}
+- extendedWaitUntil: { visible: { id: name }, timeout: 20000 }
+- tapOn: { id: name }
+- inputText: Mum
+- pressKey: Enter # closes the keyboard
+- tapOn: { id: accept }
+# The system asks for the screen lock before the pairing is signed.
+- extendedWaitUntil: { visible: "Pair with Mum", timeout: 20000 }
+- inputText: "1234"
+- pressKey: Enter
+- extendedWaitUntil: { visible: { id: safety-code }, timeout: 40000 }
+- takeScreenshot: 3-safety-code

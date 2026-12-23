@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "v": 1,
+      "t": "receipt",
+      "request": {
+        "v": 1,
+        "t": "request",
+        "type": "money_transfer",
+        "fields": {
+          "amount": "25000",
+          "currency": "ETB",
+          "payee": "account ending 4471",
+          "reason": "rent"
+        },
+        "channel": "phone_call",
+        "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+        "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+        "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+        "created_at": 1766480100,
+        "expires_at": 1766480700
+      },
+      "answer": {
+        "v": 1,
+        "t": "answer",
+        "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+        "answer": "yes",
+        "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+        "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+        "answered_at": 1766480130
+      },
+      "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+      "asked_key": {
+        "alg": "ed25519",
+        "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+      },
+      "received_at": 1766480131
+    },
+    {
+      "v": 1,
+      "t": "receipt",
+      "request": {
+        "v": 1,
+        "t": "request",
+        "type": "money_transfer",
+        "fields": {
+          "amount": "25000",
+          "currency": "ETB",
+          "payee": "account ending 4471",
+          "reason": "rent"
+        },
+        "channel": "phone_call",
+        "asker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+        "asked": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+        "nonce": "3N3e3-Dh4uPk5ebn6Onq6-zt7u_w8fLz9PX29_j5-vs",
+        "created_at": 1766480100,
+        "expires_at": 1766480700
+      },
+      "answer": {
+        "v": 1,
+        "t": "answer",
+        "request_hash": "dHvU9UFu2ECw48HfFDo0M0D18tFY_Poa6DUWx3cNqos",
+        "answer": "yes",
+        "asker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+        "asked": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+        "answered_at": 1766480130
+      },
+      "sig": "1WbubT6_8d1EZOKH4DPMChB66MxiLaq7XOhqIj66XnMQkogGVrkHegoghbXBEzM10BZZn3ayLyQbcEvQIb_M1w",
+      "asked_key": {
+        "alg": "p256",
+        "pk": "AlFcPW6545a5BNP-yn9U_c0MwemXvzddylFa0KbDtANf"
+      },
+      "received_at": 1766480131
+    }
+  ]
+}

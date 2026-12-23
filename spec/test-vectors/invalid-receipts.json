@@ -1,0 +1,765 @@
+{
+  "cases": [
+    {
+      "name": "amount changed",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "250000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "wrong_request"
+    },
+    {
+      "name": "payee changed",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4472",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "wrong_request"
+    },
+    {
+      "name": "expiry extended",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480701
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "wrong_request"
+    },
+    {
+      "name": "answer from another request",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "Gp-CN-cIERyU_0kvuMju_LKAbBZPwI0_6i-CYxC7qG4",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "JX_-zo-bIeE0P1RZ79j-3tnw1enmRshpsaSYqqira63zqdVOM0W4G_r0C36ieN0hHhuFGfUEnAvZi8eXvsjeBw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "wrong_request"
+    },
+    {
+      "name": "wrong key",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "p256",
+          "pk": "AhNQM4lDbDjIyxo4FWnXLcsBuzuZ0QXYH_vbDioV9xoN"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_key"
+    },
+    {
+      "name": "answer time changed",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480131
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_signature"
+    },
+    {
+      "name": "signature bit flipped",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "A2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_signature"
+    },
+    {
+      "name": "high-s ECDSA signature",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "asked": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "nonce": "3N3e3-Dh4uPk5ebn6Onq6-zt7u_w8fLz9PX29_j5-vs",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "dHvU9UFu2ECw48HfFDo0M0D18tFY_Poa6DUWx3cNqos",
+          "answer": "yes",
+          "asker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "asked": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "answered_at": 1766480130
+        },
+        "sig": "1WbubT6_8d1EZOKH4DPMChB66MxiLaq7XOhqIj66XnPvbXf4qUb4hvXfeko-7MzJ7NChDjBlb2DYSX7y2qNYeg",
+        "asked_key": {
+          "alg": "p256",
+          "pk": "AlFcPW6545a5BNP-yn9U_c0MwemXvzddylFa0KbDtANf"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_signature"
+    },
+    {
+      "name": "received after expiry",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480700
+      },
+      "error": "expired"
+    },
+    {
+      "name": "unknown field in request",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent",
+            "note": "hi"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_message"
+    },
+    {
+      "name": "bidirectional override in payee",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "a‮b",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "amount with comma",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25,000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "amount in other digits",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "٢٥",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "zero amount",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "0.00",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "trailing newline in currency",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB\n",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "lifetime too long",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766483701
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "padded base64",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc=",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "wrong version",
+      "receipt": {
+        "v": 2,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131
+      },
+      "error": "bad_field"
+    },
+    {
+      "name": "fractional time",
+      "receipt": {
+        "v": 1,
+        "t": "receipt",
+        "request": {
+          "v": 1,
+          "t": "request",
+          "type": "money_transfer",
+          "fields": {
+            "amount": "25000",
+            "currency": "ETB",
+            "payee": "account ending 4471",
+            "reason": "rent"
+          },
+          "channel": "phone_call",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "nonce": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc",
+          "created_at": 1766480100,
+          "expires_at": 1766480700
+        },
+        "answer": {
+          "v": 1,
+          "t": "answer",
+          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "answer": "yes",
+          "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
+          "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
+          "answered_at": 1766480130
+        },
+        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+        "asked_key": {
+          "alg": "ed25519",
+          "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
+        },
+        "received_at": 1766480131.5
+      },
+      "error": "bad_field"
+    }
+  ]
+}
