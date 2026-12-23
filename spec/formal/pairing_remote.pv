@@ -37,7 +37,10 @@ let Offerer(sk: sskey, intended: spkey, offerch: channel) =
   out(c, seal((T_CONFIRM, ccore, sign((T_CONFIRM, ccore), sk)), ekp, r));
   let th = H((H(offer), H((T_ACCEPT, core)), na)) in
   let ls = hkdf_link(exp(ekp, x), th) in
-  out(c, th); out(sasch, (me, intended, th)); in(sasch, (=intended, =me, =th));
+  out(c, th);
+  (* in parallel: private outputs are synchronous, so in sequence both sides would wait for each other *)
+  out(sasch, (me, intended, th)) |
+  in(sasch, (=intended, =me, =th));
   event LinkOfferer(me, intended, pkp, ls);
   ( Use(sk, pkp, ls)  | SecretAsker(me, pkp, ls) ).
 
@@ -56,7 +59,10 @@ let Acceptor(sk: sskey, intended: spkey, offerch: channel) =
   if commit(na) = cm then
   let th = H((H(offer), H((T_ACCEPT, core)), na)) in
   let ls = hkdf_link(exp(ekp, y), th) in
-  out(c, th); out(sasch, (me, intended, th)); in(sasch, (=intended, =me, =th));
+  out(c, th);
+  (* in parallel: private outputs are synchronous, so in sequence both sides would wait for each other *)
+  out(sasch, (me, intended, th)) |
+  in(sasch, (=intended, =me, =th));
   event LinkAcceptor(me, intended, pkp, ls);
   ( Use(sk, pkp, ls)  | SecretAsker(me, pkp, ls) ).
 
