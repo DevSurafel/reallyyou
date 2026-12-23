@@ -29,6 +29,6 @@ const config: ExpoConfig = {
     ["expo-build-properties", { android: { usesCleartextTraffic: relayUrl.startsWith("http://") } }],
     "./plugins/face-id.js",
   ],
-  extra: { relayUrl, apnsPlatform: process.env.REALLYYOU_APNS ?? "apns_sandbox" },
+  extra: { relayUrl, timing: process.env.REALLYYOU_TIMING === "1", apnsPlatform: process.env.REALLYYOU_APNS ?? "apns_sandbox" },
 };
 export default config;

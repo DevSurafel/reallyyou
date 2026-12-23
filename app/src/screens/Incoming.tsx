@@ -56,13 +56,17 @@ export function IncomingScreen({ hash }: { hash?: string }) {
     );
   }
   return (
-    <Screen title={question(c.request, name)}>
-      <P>{t("incoming.title", { name })}{link?.trust === "remote" ? ` ${t("incoming.weakLink", { name })}` : ""}</P>
+    <Screen title={question(c.request, name)} footer={
+      // Same size, side by side, always on screen: "no" must never be harder to reach than "yes".
+      <>
+        <Button half kind="no" disabled={busy} label={t(approve ? "incoming.noApprove" : "incoming.no")} onPress={() => void answer("no")} testID="answer-no" />
+        <Button half kind="yes" disabled={busy} label={t(approve ? "incoming.yesApprove" : "incoming.yes")} onPress={() => void answer("yes")} testID="answer-yes" />
+      </>
+    }>
+      <P>{t("incoming.title", { name })}.{link?.trust === "remote" ? ` ${t("incoming.weakLink", { name })}` : ""}</P>
       <Rows rows={rows(c.request)} />
       <P bold>{t("incoming.warning")}</P>
       {error && <Notice tone="no">{error}</Notice>}
-      <Button huge kind="no" disabled={busy} label={t(approve ? "incoming.noApprove" : "incoming.no")} onPress={() => void answer("no")} testID="answer-no" />
-      <Button huge kind="yes" disabled={busy} label={t(approve ? "incoming.yesApprove" : "incoming.yes")} onPress={() => void answer("yes")} testID="answer-yes" />
     </Screen>
   );
 }

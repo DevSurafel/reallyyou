@@ -1,10 +1,12 @@
 import { type Channel, CHANNELS, ReallyYouError, REQUEST_TYPES, type RequestFields, type RequestType } from "@reallyyou/core";
+import { getLocales } from "expo-localization";
 import { useState } from "react";
 import { View } from "react-native";
 import { rows } from "../describe";
 import { type Key, t } from "../i18n";
 import { useNav } from "../nav";
 import { explain, useSession, useTick } from "../session";
+import { mark } from "../timing";
 import { Button, color, Field, Notice, P, Rows, Screen } from "../ui";
 
 const TYPES: RequestType[] = ["money_transfer", "presence", "share_code", "bank_detail_change", "access_change", "other"];
@@ -21,13 +23,14 @@ export function CheckScreen({ id: given }: { id?: string }) {
   const usable = device.links.filter((l) => l.status === "verified");
   const [id, setId] = useState(given ?? (usable.length === 1 ? usable[0]!.id : undefined));
   const [type, setType] = useState<RequestType | null>(null);
-  const [fields, setFields] = useState<RequestFields>({ currency: "ETB" });
+  const [fields, setFields] = useState<RequestFields>({ currency: getLocales()[0]?.currencyCode ?? "" });
   const [channel, setChannel] = useState<Channel>("phone_call");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const who = usable.find((l) => l.id === id);
 
   const send = async (kind: RequestType) => {
+    mark("tap");
     const wanted: (keyof RequestFields)[] = [...FIELDS[kind].map(([k]) => k), ...(kind === "presence" ? [] : (["reason"] as const))];
     const clean: RequestFields = {};
     for (const k of wanted) {
@@ -37,7 +40,9 @@ export function CheckScreen({ id: given }: { id?: string }) {
     }
     setBusy(true);
     try {
-      nav.replace({ name: "result", hash: (await device.check(id!, { type: kind, fields: clean, channel })).hash });
+      const { hash } = await device.check(id!, { type: kind, fields: clean, channel });
+      mark("relay accepted");
+      nav.replace({ name: "result", hash });
     } catch (e) {
       if (e instanceof ReallyYouError && (e.code === "bad_field" || e.code === "bad_message")) setError(t("check.badField"));
       else if (e instanceof ReallyYouError && e.code !== "link_not_verified") nav.replace({ name: "result", hash: device.checks[0]!.hash });

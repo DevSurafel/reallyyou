@@ -9,7 +9,7 @@ export const color = {
   brand: "#0A4D68", yes: "#0B6B3A", no: "#B3201E", wait: "#4A5560", warn: "#7A4B00", warnBg: "#FFF1D6", noBg: "#FBE6E5", yesBg: "#E0F2E8",
 };
 
-export function Screen({ title, children, back = true, tone }: { title?: string; children: ReactNode; back?: boolean; tone?: string }) {
+export function Screen({ title, children, back = true, tone, footer }: { title?: string; children: ReactNode; back?: boolean; tone?: string; footer?: ReactNode }) {
   const nav = useNav();
   const inset = useSafeAreaInsets();
   const onTone = tone ? "#FFFFFF" : color.ink;
@@ -24,6 +24,7 @@ export function Screen({ title, children, back = true, tone }: { title?: string;
         {title && <Text accessibilityRole="header" style={[s.title, { color: onTone }]}>{title}</Text>}
         {children}
       </ScrollView>
+      {footer && <View style={[s.footer, { paddingBottom: inset.bottom + 16 }]}>{footer}</View>}
     </View>
   );
 }
@@ -33,18 +34,18 @@ export const P = ({ children, small, tone, bold }: { children: ReactNode; small?
 );
 export const H = ({ children }: { children: ReactNode }) => <Text accessibilityRole="header" style={s.h}>{children}</Text>;
 
-interface ButtonProps { label: string; hint?: string; onPress: () => void; kind?: "brand" | "yes" | "no" | "plain"; huge?: boolean; disabled?: boolean; testID?: string }
-export function Button({ label, hint, onPress, kind = "brand", huge, disabled, testID }: ButtonProps) {
+interface ButtonProps { label: string; hint?: string; onPress: () => void; kind?: "brand" | "yes" | "no" | "plain"; huge?: boolean; half?: boolean; disabled?: boolean; testID?: string }
+export function Button({ label, hint, onPress, kind = "brand", huge, half, disabled, testID }: ButtonProps) {
   const plain = kind === "plain";
   return (
     <Pressable
       accessibilityRole="button" accessibilityLabel={hint ? `${label}. ${hint}` : label} accessibilityState={{ disabled: !!disabled }}
       disabled={disabled} onPress={onPress} testID={testID}
       style={({ pressed }) => [
-        s.button, huge && s.huge, plain ? s.plain : { backgroundColor: color[kind as "brand" | "yes" | "no"] }, (pressed || disabled) && { opacity: 0.6 },
+        s.button, huge && s.huge, half && s.half, plain ? s.plain : { backgroundColor: color[kind as "brand" | "yes" | "no"] }, (pressed || disabled) && { opacity: 0.6 },
       ]}
     >
-      <Text style={[s.buttonText, huge && s.hugeText, plain && { color: color.brand }]}>{label}</Text>
+      <Text style={[s.buttonText, huge && s.hugeText, half && { textAlign: "center" }, plain && { color: color.brand }]}>{label}</Text>
       {hint && <Text style={[s.buttonHint, plain && { color: color.soft }]}>{hint}</Text>}
     </Pressable>
   );
@@ -82,6 +83,8 @@ export function Rows({ rows }: { rows: [string, string][] }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1 },
+  footer: { flexDirection: "row", gap: 12, paddingHorizontal: 20, paddingTop: 16, borderTopWidth: 2, borderColor: color.line, maxWidth: 640, width: "100%", alignSelf: "center" },
+  half: { flex: 1, minHeight: 116 },
   back: { paddingHorizontal: 20, paddingVertical: 14, alignSelf: "flex-start" },
   backText: { fontSize: 19, fontWeight: "600" },
   content: { paddingHorizontal: 20, paddingTop: 8, gap: 16, maxWidth: 640, width: "100%", alignSelf: "center" },

@@ -1,0 +1,18 @@
+appId: org.reallyyou.app
+---
+- extendedWaitUntil: { visible: { id: check }, timeout: 20000 }
+- tapOn: { id: check }
+- tapOn: { id: type-money_transfer }
+- tapOn: { id: field-amount }
+- inputText: "25000"
+- hideKeyboard
+- tapOn: { id: field-currency }
+- eraseText
+- inputText: ETB
+- hideKeyboard
+- tapOn: { id: field-payee }
+- inputText: ${PAYEE}
+- hideKeyboard
+- takeScreenshot: ${SHOTS}/4-form
+- scrollUntilVisible: { element: { id: send } }
+- tapOn: { id: send }

@@ -1,10 +1,10 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useRef, useState } from "react";
-import { Share, Text, View } from "react-native";
+import { Share, Text, useWindowDimensions, View } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import { t } from "../i18n";
-import { useNav } from "../nav";
+import { type Route, useNav } from "../nav";
 import { explain, useSession } from "../session";
 import { Button, color, Field, H, Notice, P, Screen } from "../ui";
 
@@ -13,17 +13,21 @@ export function PairScreen({ initial = "", replaces }: { initial?: string; repla
   const [name, setName] = useState(initial);
   const who = name.trim();
   const extra = replaces ? { replaces } : {};
+  const next = (r: Route) => {
+    nav.replace({ name: "pair", name0: who, ...extra }); // keeps the name when they come back
+    nav.go(r);
+  };
   return (
     <Screen title={t("pair.title")}>
       <Field label={t("pair.name")} placeholder={t("pair.namePlaceholder")} value={name} onChangeText={setName} maxLength={40} testID="name" />
       <H>{t("pair.together")}</H>
       <P small>{t("pair.togetherHint")}</P>
-      <Button disabled={!who} label={t("pair.show")} onPress={() => nav.go({ name: "offer", mode: "in_person", who, ...extra })} testID="show-code" />
-      <Button disabled={!who} label={t("pair.scan")} onPress={() => nav.go({ name: "scan", who, ...extra })} testID="scan-code" />
+      <Button disabled={!who} label={t("pair.show")} onPress={() => next({ name: "offer", mode: "in_person", who, ...extra })} testID="show-code" />
+      <Button disabled={!who} label={t("pair.scan")} onPress={() => next({ name: "scan", who, ...extra })} testID="scan-code" />
       <H>{t("pair.far")}</H>
       <P small>{t("pair.farHint")}</P>
-      <Button kind="plain" disabled={!who} label={t("pair.sendLink")} onPress={() => nav.go({ name: "offer", mode: "remote", who, ...extra })} />
-      <Button kind="plain" disabled={!who} label={t("pair.haveLink")} onPress={() => nav.go({ name: "paste", who, ...extra })} />
+      <Button kind="plain" disabled={!who} label={t("pair.sendLink")} onPress={() => next({ name: "offer", mode: "remote", who, ...extra })} />
+      <Button kind="plain" disabled={!who} label={t("pair.haveLink")} onPress={() => next({ name: "paste", who, ...extra })} />
     </Screen>
   );
 }
@@ -32,6 +36,7 @@ export function OfferScreen({ mode, who, replaces }: { mode: "in_person" | "remo
   const { device, signer } = useSession();
   const [uri, setUri] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { width } = useWindowDimensions();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     signer.reason = t("pair.sign", { name: who });
@@ -43,7 +48,7 @@ export function OfferScreen({ mode, who, replaces }: { mode: "in_person" | "remo
       {error && <Notice tone="no">{error}</Notice>}
       {uri && mode === "in_person" && (
         <View accessible accessibilityLabel={t("pair.show")} style={{ alignSelf: "center", padding: 16, backgroundColor: "#FFFFFF" }}>
-          <QRCode value={uri} size={290} ecl="L" />
+          <QRCode value={uri} size={Math.min(width - 72, 420)} ecl="L" />
         </View>
       )}
       {uri && mode === "remote" && (

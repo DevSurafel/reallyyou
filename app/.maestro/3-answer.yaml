@@ -1,0 +1,11 @@
+appId: org.reallyyou.app
+---
+- extendedWaitUntil: { visible: { id: answer-yes }, timeout: 40000 }
+- assertVisible: { id: answer-no }
+- takeScreenshot: ${SHOTS}/9-incoming
+- tapOn: { id: answer-yes }
+- extendedWaitUntil: { visible: "Confirm: yes, that's me", timeout: 20000 }
+- takeScreenshot: ${SHOTS}/10-unlock
+- inputText: "1234"
+- pressKey: Enter
+- extendedWaitUntil: { visible: "You said yes.*", timeout: 30000 }

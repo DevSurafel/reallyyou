@@ -37,6 +37,14 @@ jobs:
         with: { fetch-depth: 0 }
       - name: No key material in the repository
         run: "! git grep -nE -- '-----BEGIN ([A-Z]+ )?PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|xox[abprs]-[0-9]' -- ':!.github'"
+  app:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build -w @reallyyou/core
+      - run: cd app && npx tsc --noEmit && npx jest --ci
   relay:
     runs-on: ubuntu-24.04
     steps:

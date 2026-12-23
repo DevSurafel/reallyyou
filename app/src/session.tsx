@@ -6,6 +6,7 @@ import { type Key, t } from "./i18n";
 import { useNav } from "./nav";
 import { type AppSigner, deleteKey, isDeviceSecure, openSigner } from "./platform/keys";
 import { enablePush, type PushState } from "./platform/push";
+import { mark } from "./timing";
 import { getSetting, setSetting, vault, wipe } from "./platform/vault";
 
 interface Session {
@@ -49,6 +50,7 @@ export function SessionProvider({ children, relay }: { children: ReactNode; rela
       if (["offer", "scan", "paste", "home", "family"].includes(at)) navRef.current.go({ name: "code", id: e.linkId });
       else setNotice(t("notice.link_added", { name: nameOf(e.linkId) }));
     } else if (e.type === "incoming" && ["home", "contacts", "contact"].includes(at)) navRef.current.go({ name: "incoming", hash: e.hash });
+    else if (e.type === "result") mark("answer verified");
     else if (e.type === "key_changed") setNotice(t("notice.key_changed", { name: nameOf(e.linkId) }));
     else if (e.type === "too_many_requests") setNotice(t("notice.too_many", { name: nameOf(e.linkId) }));
     else if (e.type === "impersonation_report") setNotice(t("notice.report", { name: nameOf(e.linkId) }));

@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
-import { BackHandler } from "react-native";
+import { BackHandler, Platform } from "react-native";
 
 export type Route =
   | { name: "home" } | { name: "contacts" } | { name: "contact"; id: string }
@@ -22,6 +22,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
   }), []);
   const deep = stack.length > 1;
   useEffect(() => {
+    if (Platform.OS === "web") return;
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (deep) nav.back();
       return deep;
