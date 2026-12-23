@@ -64,8 +64,8 @@ export function IncomingScreen({ hash }: { hash?: string }) {
       </>
     }>
       <P>{t("incoming.title", { name })}.{link?.trust === "remote" ? ` ${t("incoming.weakLink", { name })}` : ""}</P>
-      <Rows rows={rows(c.request)} />
       <P bold>{t("incoming.warning")}</P>
+      <Rows rows={rows(c.request)} />
       {error && <Notice tone="no">{error}</Notice>}
     </Screen>
   );
