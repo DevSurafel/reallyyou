@@ -1,0 +1,17 @@
+# DRAFT for fdroiddata. Not buildable yet: a flavour without Firebase is needed first.
+Categories:
+  - Phone & SMS
+  - Security
+License: AGPL-3.0-only
+AuthorName: Surafel Diriba
+AuthorWebSite: https://devsurafel.github.io
+SourceCode: https://github.com/DevSurafel/reallyyou
+IssueTracker: https://github.com/DevSurafel/reallyyou/issues
+
+AutoName: ReallyYou
+
+RepoType: git
+Repo: https://github.com/DevSurafel/reallyyou.git
+
+AutoUpdateMode: None
+UpdateCheckMode: Tags
