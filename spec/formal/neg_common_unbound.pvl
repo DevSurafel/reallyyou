@@ -1,0 +1,82 @@
+(* ReallyYou v1: shared symbolic model. See README.md for the abstraction choices. *)
+
+free c: channel.                 (* the network, the relay and APNs/FCM: attacker controlled *)
+
+type sskey.                      (* device identity private key *)
+type spkey.
+type exponent.                   (* X25519 *)
+type G.
+type key.
+
+(* Domain-separation tags *)
+const T_OFFER, T_ACCEPT, T_CONFIRM, T_REQ, T_ANS: bitstring.
+const YES, NO: bitstring.
+
+(* X25519 *)
+const g: G.
+fun exp(G, exponent): G.
+equation forall x: exponent, y: exponent; exp(exp(g, x), y) = exp(exp(g, y), x).
+
+(* Signatures (P-256 ECDSA or Ed25519) *)
+fun spk(sskey): spkey.
+fun sign(bitstring, sskey): bitstring.
+reduc forall m: bitstring, k: sskey; checksign(sign(m, k), spk(k)) = m.
+reduc forall m: bitstring, k: sskey; getmess(sign(m, k)) = m.
+
+(* SHA-256, commitment, HKDF *)
+fun H(bitstring): bitstring.
+fun commit(bitstring): bitstring.
+fun hkdf_link(G, bitstring): key.
+fun hkdf_dir(key, spkey): key.
+
+(* XChaCha20-Poly1305 with a random nonce *)
+fun aead(bitstring, key, bitstring): bitstring.
+reduc forall m: bitstring, k: key, n: bitstring; aead_open(aead(m, k, n), k, n) = m.
+
+(* libsodium sealed box: ephemeral DH, key bound to both public keys *)
+fun kseal(G, G, G): key.
+fun sbox(bitstring, key): bitstring.
+reduc forall m: bitstring, k: key; sbox_open(sbox(m, k), k) = m.
+
+free skA, skB: sskey [private].
+
+event Asked(spkey, spkey, bitstring).       (* asker, asked, request *)
+event Approved(spkey, spkey, bitstring).
+event Confirmed(spkey, spkey, bitstring).
+event LinkOfferer(spkey, spkey, spkey, key).   (* me, person I meant to pair with, key I got, link secret *)
+event LinkAcceptor(spkey, spkey, spkey, key).
+
+free secretField: bitstring [private].
+
+(* The asker starts a check. The attacker chooses the request fields. *)
+let Asker(pkme: spkey, pkpeer: spkey, ls: key) =
+  in(c, fields: bitstring);
+  new nonce: bitstring;
+  let req = (T_REQ, pkme, pkpeer, fields, nonce) in
+  event Asked(pkme, pkpeer, req);
+  new n: bitstring;
+  out(c, (n, aead(req, hkdf_dir(ls, pkme), n)));
+  in(c, (n2: bitstring, ct: bitstring));
+  let (=T_ANS, core: bitstring, sg: bitstring) = aead_open(ct, hkdf_dir(ls, pkpeer), n2) in
+  let (hh: bitstring, =YES, =pkme, =pkpeer) = core in
+  if checksign(sg, pkpeer) = (T_ANS, core) then
+  event Confirmed(pkme, pkpeer, req).
+
+(* The person being asked sees the request and taps "Yes, that's me". *)
+let Asked_(skme: sskey, pkpeer: spkey, ls: key) =
+  let pkme = spk(skme) in
+  in(c, (n: bitstring, ct: bitstring));
+  let req = aead_open(ct, hkdf_dir(ls, pkpeer), n) in
+  let (=T_REQ, =pkpeer, =pkme, fields: bitstring, nonce: bitstring) = req in
+  event Approved(pkpeer, pkme, req);
+  let core = (H(req), YES, pkpeer, pkme) in
+  new n2: bitstring;
+  out(c, (n2, aead((T_ANS, core, sign((T_ANS, core), skme)), hkdf_dir(ls, pkme), n2))).
+
+(* A request whose content must stay hidden from the relay. *)
+let SecretAsker(pkme: spkey, pkpeer: spkey, ls: key) =
+  new nonce: bitstring; new n: bitstring;
+  out(c, (n, aead((T_REQ, pkme, pkpeer, secretField, nonce), hkdf_dir(ls, pkme), n))).
+
+let Use(skme: sskey, pkpeer: spkey, ls: key) =
+  (!Asker(spk(skme), pkpeer, ls)) | (!Asked_(skme, pkpeer, ls)).

@@ -1,0 +1,31 @@
+name: formal
+on:
+  push:
+    branches: [main, "phase-*"]
+    paths: ["spec/formal/**", ".github/workflows/formal.yml"]
+  pull_request:
+    paths: ["spec/formal/**", ".github/workflows/formal.yml"]
+permissions:
+  contents: read
+jobs:
+  proverif:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: pv
+        with:
+          path: ~/proverif-bin
+          key: proverif-2.05-ubuntu24
+      - if: steps.pv.outputs.cache-hit != 'true'
+        name: Build ProVerif 2.05 from the official opam package
+        run: |
+          sudo apt-get update && sudo apt-get install -y opam libgtk2.0-dev
+          opam init -y --bare --disable-sandboxing
+          opam switch create pv ocaml-system || opam switch create pv 4.14.2
+          eval "$(opam env --switch=pv)"
+          opam install -y proverif.2.05
+          mkdir -p ~/proverif-bin && cp "$(which proverif)" ~/proverif-bin/
+      - run: echo "$HOME/proverif-bin" >> "$GITHUB_PATH"
+      - run: spec/formal/run.sh

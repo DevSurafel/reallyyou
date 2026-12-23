@@ -1,0 +1,98 @@
+(* In-person QR pairing followed by checks. *)
+
+(* Q1 authentication and Q2 no replay: every "confirmed" matches a distinct approval,
+   by the paired device, of that exact request. *)
+query a: spkey, r: bitstring;
+  inj-event(Confirmed(a, spk(skB), r)) ==> inj-event(Approved(a, spk(skB), r)).
+query a: spkey, r: bitstring;
+  inj-event(Confirmed(a, spk(skA), r)) ==> inj-event(Approved(a, spk(skA), r)).
+(* Q3 an intended pairing ends with the intended person's key *)
+query a: spkey, i: spkey, p: spkey, k: key; event(LinkOfferer(a, i, p, k)) ==> p = i.
+query a: spkey, i: spkey, p: spkey, k: key; event(LinkAcceptor(a, i, p, k)) ==> p = i.
+(* Q4 secrecy of the link secret *)
+query a: spkey, i: spkey, p: spkey, k: key; event(LinkOfferer(a, i, p, k)) && attacker(k) ==> false.
+query a: spkey, i: spkey, p: spkey, k: key; event(LinkAcceptor(a, i, p, k)) && attacker(k) ==> false.
+(* Q5 the relay cannot read request contents *)
+query attacker(secretField).
+(* Sanity: the protocol can actually complete, so the results above are not vacuous.
+   ProVerif reports "not event(...) is false" when the event is reachable. *)
+query r: bitstring; event(Confirmed(spk(skA), spk(skB), r)).
+query r: bitstring; event(Confirmed(spk(skB), spk(skA), r)).
+
+let Offerer(sk: sskey, intended: spkey, offerch: channel) =
+  let me = spk(sk) in
+  new x: exponent; new na: bitstring; new ps: bitstring;
+  let offer = (T_OFFER, me, exp(g, x), commit(na), ps) in
+  out(offerch, offer);
+  in(c, (re: G, ct: bitstring));
+  let (=T_ACCEPT, core: bitstring, sg: bitstring) = sbox_open(ct, kseal(exp(re, x), re, exp(g, x))) in
+  let (=H(offer), pkp: spkey, ekp: G, nb: bitstring) = core in
+  if checksign(sg, pkp) = (T_ACCEPT, core) then
+  let ccore = (H((T_ACCEPT, core)), na) in
+  new r: exponent;
+  out(c, (exp(g, r), sbox((T_CONFIRM, ccore, sign((T_CONFIRM, ccore), sk)), kseal(exp(ekp, r), exp(g, r), ekp))));
+  let th = H((H(offer), H((T_ACCEPT, core)), na)) in
+  let ls = hkdf_link(exp(ekp, x), th) in
+  event LinkOfferer(me, intended, pkp, ls);
+  ( Use(sk, pkp, ls)  | SecretAsker(me, pkp, ls) ).
+
+let Acceptor(sk: sskey, intended: spkey, offerch: channel) =
+  let me = spk(sk) in
+  in(offerch, offer: bitstring);
+  let (=T_OFFER, pkp: spkey, ekp: G, cm: bitstring, ps: bitstring) = offer in
+  new y: exponent; new nb: bitstring;
+  let core = (H(offer), me, exp(g, y), nb) in
+  new r: exponent;
+  out(c, (exp(g, r), sbox((T_ACCEPT, core, sign((T_ACCEPT, core), sk)), kseal(exp(ekp, r), exp(g, r), ekp))));
+  in(c, (re: G, ct: bitstring));
+  let (=T_CONFIRM, ccore: bitstring, sg: bitstring) = sbox_open(ct, kseal(exp(re, y), re, exp(g, y))) in
+  let (=H((T_ACCEPT, core)), na: bitstring) = ccore in
+  if checksign(sg, pkp) = (T_CONFIRM, ccore) then
+  if commit(na) = cm then
+  let th = H((H(offer), H((T_ACCEPT, core)), na)) in
+  let ls = hkdf_link(exp(ekp, y), th) in
+  event LinkAcceptor(me, intended, pkp, ls);
+  ( Use(sk, pkp, ls)  | SecretAsker(me, pkp, ls) ).
+
+let AttOfferer(sk: sskey, offerch: channel) =
+  let me = spk(sk) in
+  new x: exponent; new na: bitstring; new ps: bitstring;
+  let offer = (T_OFFER, me, exp(g, x), commit(na), ps) in
+  out(offerch, offer);
+  in(c, (re: G, ct: bitstring));
+  let (=T_ACCEPT, core: bitstring, sg: bitstring) = sbox_open(ct, kseal(exp(re, x), re, exp(g, x))) in
+  let (=H(offer), pkp: spkey, ekp: G, nb: bitstring) = core in
+  if checksign(sg, pkp) = (T_ACCEPT, core) then
+  let ccore = (H((T_ACCEPT, core)), na) in
+  new r: exponent;
+  out(c, (exp(g, r), sbox((T_CONFIRM, ccore, sign((T_CONFIRM, ccore), sk)), kseal(exp(ekp, r), exp(g, r), ekp))));
+  let th = H((H(offer), H((T_ACCEPT, core)), na)) in
+  let ls = hkdf_link(exp(ekp, x), th) in
+  Use(sk, pkp, ls).
+
+let AttAcceptor(sk: sskey, offerch: channel) =
+  let me = spk(sk) in
+  in(offerch, offer: bitstring);
+  let (=T_OFFER, pkp: spkey, ekp: G, cm: bitstring, ps: bitstring) = offer in
+  new y: exponent; new nb: bitstring;
+  let core = (H(offer), me, exp(g, y), nb) in
+  new r: exponent;
+  out(c, (exp(g, r), sbox((T_ACCEPT, core, sign((T_ACCEPT, core), sk)), kseal(exp(ekp, r), exp(g, r), ekp))));
+  in(c, (re: G, ct: bitstring));
+  let (=T_CONFIRM, ccore: bitstring, sg: bitstring) = sbox_open(ct, kseal(exp(re, y), re, exp(g, y))) in
+  let (=H((T_ACCEPT, core)), na: bitstring) = ccore in
+  if checksign(sg, pkp) = (T_CONFIRM, ccore) then
+  if commit(na) = cm then
+  let th = H((H(offer), H((T_ACCEPT, core)), na)) in
+  let ls = hkdf_link(exp(ekp, y), th) in
+  Use(sk, pkp, ls).
+
+let PairWithAttacker(sk: sskey) = AttOfferer(sk, c) | AttAcceptor(sk, c).
+
+process
+  out(c, spk(skA)); out(c, spk(skB));
+  ( (* honest in-person ceremonies: the QR code travels on a private channel *)
+    (!new qr: channel; (Offerer(skA, spk(skB), qr) | Acceptor(skB, spk(skA), qr)))
+  | (!new qr: channel; (Offerer(skB, spk(skA), qr) | Acceptor(skA, spk(skB), qr)))
+    (* A and B also pair, knowingly, with devices the attacker runs *)
+  | (!PairWithAttacker(skA)) | (!PairWithAttacker(skB)) )
