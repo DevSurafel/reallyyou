@@ -13,7 +13,7 @@ jobs:
   e2e:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
-    env: { REALLYYOU_RELAY_URL: "http://10.0.2.2:8080", REALLYYOU_TIMING: "1", CI: "1" }
+    env: { REALLYYOU_RELAY_URL: "http://10.0.2.2:8080", REALLYYOU_TIMING: "1", CI: "1", MAESTRO_CLI_NO_ANALYTICS: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,6 +27,7 @@ jobs:
       - run: npm ci && npm run build -w @reallyyou/core
       - run: cd app && npx expo prebuild --platform android --no-install
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
       - name: Build a release APK for the emulator
         run: cd app/android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --console=plain | tail -60
       - name: Allow KVM
