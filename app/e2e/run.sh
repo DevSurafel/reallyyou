@@ -4,11 +4,11 @@
 set -euo pipefail
 apk=$1; out=$(mkdir -p "$2" && cd "$2" && pwd); cd "$(dirname "$0")/.."
 peer=$out/peer; rm -rf "$peer"
-node e2e/peer.mjs http://127.0.0.1:8080 "$peer" > "$out/peer.log" 2>&1 & pid=$!
+node e2e/peer.mjs http://127.0.0.1:8080 "$peer" http://10.0.2.2:8080 > "$out/peer.log" 2>&1 & pid=$!
 finish() { code=$?; adb logcat -d -s ReactNativeJS:V AndroidRuntime:E > "$out/app.log" || true; 
   if [ $code != 0 ]; then
     adb exec-out screencap -p > "$out/failure.png" || true
-    adb logcat -d -b crash,main | grep -iE 'reallyyou|FATAL|AndroidRuntime|ReactNative|ExpoModules' | tail -80 || true
+    adb logcat -d -b crash,main | grep -v 'Skipping invisible' | grep -iE 'reallyyou|FATAL|AndroidRuntime|ReactNative|ExpoModules' | tail -80 || true
     adb exec-out uiautomator dump /dev/tty | tr '>' '\n' | grep -oE '(text|resource-id)="[^"]+"' | sort | uniq -c | head -40 || true
   fi
   find "$out/maestro" "$HOME/.maestro/tests" -name '[0-9]*-*.png' -exec cp {} "$out/shots/" \; 2>/dev/null || true

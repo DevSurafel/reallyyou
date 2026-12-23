@@ -79,9 +79,13 @@ def create_app(cfg: Config | None = None, push: dict[str, Provider] | None = Non
 
     @app.middleware("http")
     async def guard(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        length = request.headers.get("content-length", "0")
-        if not length.isdigit() or int(length) > MAX_BODY or "transfer-encoding" in request.headers:
-            return Response(status_code=413)
+        # Counted while reading, so a missing or false content-length does not help.
+        body = b""
+        async for chunk in request.stream():
+            body += chunk
+            if len(body) > MAX_BODY:
+                return Response(status_code=413)
+        request._body = body  # Starlette replays this to the endpoint
         response = await call_next(request)
         response.headers["cache-control"] = "no-store"
         response.headers["access-control-allow-origin"] = "*"

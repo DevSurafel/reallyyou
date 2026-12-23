@@ -81,7 +81,9 @@ def test_unknown_and_oversized(world):
     assert world.c.post("/v1/mailboxes/zz/messages", json={"blob": BLOB}).status_code == 404
     assert world.c.post(url + "/messages", content=b"x" * 9000).status_code == 413
     assert world.c.post(url + "/messages", json={"blob": BLOB, "from": "Bob"}).status_code == 422
-    assert world.c.post(url + "/messages", content=iter([b"{}"])).status_code == 413
+    assert world.c.post(url + "/messages", content=iter([b"x" * 5000] * 2)).status_code == 413
+    chunked = iter([b'{"blob": "', BLOB.encode(), b'"}'])
+    assert world.c.post(url + "/messages", content=chunked, headers={"content-type": "application/json"}).status_code == 202
 
 
 def test_expires_after_24_hours(world):

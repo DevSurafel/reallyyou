@@ -1,15 +1,17 @@
 // The other phone, scripted. Used by the Maestro flows and the browser test.
-//   node app/e2e/peer.mjs <relay url> <state dir>
+//   node app/e2e/peer.mjs <relay url> <state dir> [relay url as the app sees it]
+// An emulator reaches this computer as 10.0.2.2, so both phones must use that address in what they exchange.
 // Writes <dir>/invite.txt, then <dir>/code.txt (safety code). Answers checks: "no" when the payee contains DENY, nothing when it contains
 // SILENT, otherwise "yes". When <dir>/ask exists it sends a check to the app and writes the outcome to <dir>/asked.txt.
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { Device, SoftwareSigner } from "../../packages/core/dist/index.js";
+import { Device, HttpRelay, SoftwareSigner } from "../../packages/core/dist/index.js";
 
-const [relayUrl, dir] = process.argv.slice(2);
+const [relayUrl, dir, publicUrl = relayUrl] = process.argv.slice(2);
+const relay = new HttpRelay((url, init) => fetch(String(url).replace(publicUrl, relayUrl), init));
 mkdirSync(dir, { recursive: true });
 const out = (f, s) => writeFileSync(`${dir}/${f}`, s);
 for (let i = 0; i < 60; i++) if (await fetch(`${relayUrl}/healthz`).then((r) => r.ok, () => false)) break; else await new Promise((r) => setTimeout(r, 500));
-const mum = await Device.open({ signer: SoftwareSigner.generate(), relayUrl });
+const mum = await Device.open({ signer: SoftwareSigner.generate(), relayUrl: publicUrl, relay });
 let asked = null;
 mum.subscribe((e) => {
   if (e.type === "link_added") {

@@ -22,6 +22,7 @@ const DEFAULT_RELAY = String(Constants.expoConfig?.extra?.relayUrl ?? "");
 
 /** Turns any failure into words. Nothing here can ever read as a confirmation. */
 export function explain(e: unknown): string {
+  if (Constants.expoConfig?.extra?.timing) console.log("[error]", String(e));
   const code = e instanceof ReallyYouError ? e.code : (e as { code?: string } | null)?.code;
   const map: Record<string, Key> = {
     relay: "error.relay", rate_limited: "error.relay", expired: "error.expired", CANCELLED: "error.cancelled", KEY_INVALIDATED: "error.keyGone", KEY_MISSING: "error.keyGone", bad_message: "error.badCode", bad_encoding: "error.badCode", bad_key: "error.self",
