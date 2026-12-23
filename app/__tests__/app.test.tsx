@@ -66,6 +66,7 @@ async function askForRent() {
   await press("Check someone");
   await press("Money");
   await fireEvent.changeText(screen.getByLabelText("How much?"), "25,000");
+  await fireEvent.changeText(screen.getByLabelText("Currency (3 letters)"), "etb");
   await fireEvent.changeText(screen.getByLabelText("Who gets it? (account or name)"), "account ending 4471");
   await press("Ask Mum's phone");
   await screen.findByText(/Asking Mum/);

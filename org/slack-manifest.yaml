@@ -1,0 +1,24 @@
+# Create the app at https://api.slack.com/apps -> "From a manifest". Replace the host name first.
+display_information:
+  name: ReallyYou
+  description: Confirm payments and access requests on a colleague's own phone
+features:
+  bot_user:
+    display_name: ReallyYou
+    always_online: true
+  slash_commands:
+    - command: /reallyyou
+      url: https://reallyyou.example.org/slack/command
+      description: Check a request with a colleague's phone
+      usage_hint: 'check @cfo "Approve wire 48,000 USD to ACME, invoice 1182"'
+      should_escape: true
+oauth_config:
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - users:read
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

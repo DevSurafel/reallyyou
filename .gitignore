@@ -30,3 +30,5 @@ playwright-report/
 .DS_Store
 spec/formal/out/
 relay/secrets/
+org/policy.yaml
+org/data/

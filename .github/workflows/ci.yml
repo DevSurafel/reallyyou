@@ -59,3 +59,13 @@ jobs:
           python relay/scripts/smoke.py http://127.0.0.1:8080
       - if: failure()
         run: cd relay && docker compose logs
+  org:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e "python[dev]" -e relay -e "org[dev]"
+      - run: cd org && ruff check . && mypy && pytest -q
+      - run: python org/demo/run.py
+      - run: docker build -f org/Dockerfile .
