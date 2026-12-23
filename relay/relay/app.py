@@ -72,6 +72,7 @@ def create_app(cfg: Config | None = None, push: dict[str, Provider] | None = Non
         task = asyncio.create_task(sweep())
         yield
         task.cancel()
+        await asyncio.gather(task, *tasks, return_exceptions=True)  # let wake-up pushes finish
         store.close()
 
     app = FastAPI(title="ReallyYou relay", version="0.1.0", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)

@@ -88,4 +88,5 @@ class Store:
         self._run("SELECT 1")
 
     def close(self) -> None:
-        self._db.close()
+        with self._lock:  # closing during a query in another thread crashes SQLite
+            self._db.close()
