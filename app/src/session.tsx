@@ -24,7 +24,7 @@ const DEFAULT_RELAY = String(Constants.expoConfig?.extra?.relayUrl ?? "");
 export function explain(e: unknown): string {
   const code = e instanceof ReallyYouError ? e.code : (e as { code?: string } | null)?.code;
   const map: Record<string, Key> = {
-    relay: "error.relay", rate_limited: "error.relay", expired: "error.expired", CANCELLED: "error.cancelled", bad_message: "error.badCode", bad_encoding: "error.badCode", bad_key: "error.self",
+    relay: "error.relay", rate_limited: "error.relay", expired: "error.expired", CANCELLED: "error.cancelled", KEY_INVALIDATED: "error.keyGone", KEY_MISSING: "error.keyGone", bad_message: "error.badCode", bad_encoding: "error.badCode", bad_key: "error.self",
   };
   return t(map[code ?? ""] ?? "error.generic");
 }

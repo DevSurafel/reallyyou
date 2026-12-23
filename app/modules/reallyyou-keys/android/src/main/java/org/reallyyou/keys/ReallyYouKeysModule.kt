@@ -114,6 +114,7 @@ class ReallyYouKeysModule : Module() {
       try {
         signature.initSign(key)
       } catch (e: KeyPermanentlyInvalidatedException) {
+        store.deleteEntry(ALIAS) // unusable for ever; the next start makes a new key and warns every contact
         return promise.reject(CodedException("KEY_INVALIDATED", "the screen lock was removed, so the key is gone", e))
       } catch (e: Exception) {
         return promise.reject(CodedException("SIGN", e.message ?: "signing failed", e))

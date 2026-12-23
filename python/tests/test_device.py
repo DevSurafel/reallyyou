@@ -209,6 +209,9 @@ def test_restart(w):
     link = w.pair()
     again = Device(w.a._signer, "https://r.test", w.store, w.relay, lambda: w.t)
     assert again.links[0]["id"] == link
+    with pytest.raises(ReallyYouError) as e:
+        Device(SoftwareSigner.generate(), "https://r.test", w.store, w.relay)
+    assert e.value.code == "bad_key"
 
 
 def test_file_store_and_key_file(tmp_path):

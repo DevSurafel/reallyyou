@@ -225,5 +225,6 @@
  "notice.link_added": "",
  "notice.key_changed": "",
  "notice.too_many": "",
- "notice.report": ""
+ "notice.report": "",
+ "error.keyGone": ""
 }

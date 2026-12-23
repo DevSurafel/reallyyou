@@ -114,7 +114,7 @@ For a remote pairing, the people MUST compare the code over a different channel 
 
 A device that pairs again under an existing contact's name with a different identity key MUST be presented as a changed key. The old link stays until the new one is verified.
 
-A device restored from backup has a new identity key. It sends each old contact `{t:"key_change", link_id, new_ik}` in a sealed box to that contact's old `ek`. The receiver MUST mark the link unverified and MUST NOT trust `new_ik`. This message is unauthenticated on purpose: the worst a forger who knows `link_id` can do is make people pair again.
+A device restored from backup, or whose identity key was lost, has a new identity key. It sends each old contact `{t:"key_change", link_id, new_ik}` in a sealed box to that contact's old `ek`. The receiver MUST mark the link unverified and MUST NOT trust `new_ik`. This message is unauthenticated on purpose: the worst a forger who knows `link_id` can do is make people pair again.
 
 ## 5. Checks
 

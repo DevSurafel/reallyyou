@@ -69,6 +69,8 @@ class Device:
         saved = self._store.load()
         self._s: Obj = json.loads(saved) if saved else {
             "v": 1, "box": None, "offers": [], "accepts": [], "links": [], "outgoing": [], "incoming": [], "seen": {}, "receipts": []}  # fmt: skip
+        if self._s.setdefault("me", self.fingerprint) != self.fingerprint:
+            fail("bad_key", "this state belongs to another identity key; restore that key or start with empty state")
 
     def _save(self) -> None:
         self._store.save(json.dumps(self._s))

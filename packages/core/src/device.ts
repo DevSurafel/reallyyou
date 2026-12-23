@@ -41,6 +41,8 @@ export type DeviceEvent =
 
 interface State {
   v: 1; box: MailboxCredentials | null;
+  /** Fingerprint of the identity key this state belongs to. */
+  me?: string;
   offers: { state: OfferState; name: string; replaces: string[] }[];
   accepts: { state: AcceptState; name: string; replaces: string[] }[];
   links: StoredLink[]; outgoing: OutgoingCheck[]; incoming: IncomingCheck[];
@@ -78,7 +80,23 @@ export class Device {
     const store = o.store ?? new MemoryStore();
     const saved = await store.load();
     const state = saved ? (JSON.parse(saved) as State) : structuredCopy(EMPTY);
-    return new Device(o.signer, store, o.relay ?? new HttpRelay(), o.now ?? (() => Math.floor(Date.now() / 1000)), o.relayUrl, state);
+    const d = new Device(o.signer, store, o.relay ?? new HttpRelay(), o.now ?? (() => Math.floor(Date.now() / 1000)), o.relayUrl, state);
+    if (state.me && state.me !== d.fingerprint) await d.becomeNewDevice();
+    state.me = d.fingerprint;
+    return d;
+  }
+  /** The identity key was lost, for example because the screen lock was removed. No old link may be used again. */
+  private async becomeNewDevice(): Promise<void> {
+    const old = this.state.links;
+    Object.assign(this.state, { offers: [], accepts: [], incoming: [], me: this.fingerprint, links: old.map((l) => ({ ...l, status: "key_changed" as const })) });
+    await this.save();
+    await this.announceNewKey(old);
+  }
+  private async announceNewKey(links: Pick<StoredLink, "id" | "peerEk" | "peerAddress">[]): Promise<void> {
+    for (const l of links) {
+      const note = sealMessage(l.peerEk, { t: "key_change", link_id: l.id, new_ik: this.signer.publicKey });
+      await this.relay.send(l.peerAddress, note).catch(() => undefined);
+    }
   }
 
   subscribe(fn: (e: DeviceEvent) => void): () => void {
@@ -396,10 +414,7 @@ export class Device {
       ...l, status: "key_changed" as const, safetyCode: "", peerKey: null, replacesKey: false, secret: "", ek: { pk: "", sk: "" }, replaces: [], recent: [],
     }));
     await this.save();
-    for (const l of body.links) {
-      const note = sealMessage(l.peerEk, { t: "key_change", link_id: l.id, new_ik: this.signer.publicKey });
-      await this.relay.send(l.peerAddress, note).catch(() => undefined);
-    }
+    await this.announceNewKey(body.links);
     this.emit({ type: "changed" });
     return body.links.length;
   }

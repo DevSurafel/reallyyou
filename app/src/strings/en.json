@@ -5,6 +5,7 @@
   "error.relay": "No connection. Nothing was confirmed. Check your internet, or call them on their saved number.",
   "error.expired": "That took too long and has expired.",
   "error.cancelled": "Cancelled. Nothing was sent.",
+  "error.keyGone": "This phone's screen lock was removed, so your key is gone. Set a screen lock, close and reopen ReallyYou, then pair with everyone again.",
   "error.badCode": "That is not a ReallyYou code.",
   "error.self": "That code is from this phone. Scan the other person's phone.",
   "offline": "No connection right now",

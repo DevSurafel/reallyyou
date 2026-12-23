@@ -251,6 +251,14 @@ describe("new phone", () => {
     expect(N.device.links).toMatchObject([{ name: "Bob", status: "verified" }]);
     expect(B.device.links).toMatchObject([{ name: "Alice", status: "verified" }]);
   });
+  it("treats a lost identity key like a new phone", async () => {
+    const { la } = await pair(A.device, B.device);
+    const again = await Device.open({ signer: SoftwareSigner.generate(), store: A.store, relay, relayUrl: "https://relay.test", now: clock.now });
+    expect(again.links).toMatchObject([{ name: "Bob", status: "key_changed" }]);
+    await expect(again.check(la.id, RENT)).rejects.toMatchObject({ code: "link_not_verified" });
+    await B.device.poll();
+    expect(B.device.links[0]!.status).toBe("key_changed");
+  });
   it("needs valid words and an empty device", async () => {
     await expect(A.device.restoreBackup(A.device.exportBackup().file, "one two")).rejects.toMatchObject({ code: "bad_field" });
     await pair(A.device, B.device);
