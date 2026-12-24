@@ -1,12 +1,19 @@
 # ReallyYou app
 
-React Native with Expo SDK 58, for Android and iOS. Licence: AGPL-3.0. It uses a native module, so Expo Go does not work: make a development build.
+React Native with Expo SDK 58, for Android and iOS. Licence: AGPL-3.0. It uses a native module, so real use needs a development build. Expo Go works as an insecure preview only: a software key, no Face ID or PIN, no push.
 
 ```sh
 npm ci && npm run build -w @reallyyou/core
 cd relay && docker compose up -d && cd ../app
 REALLYYOU_RELAY_URL=http://10.0.2.2:8080 npx expo run:android    # emulator
 npx expo run:ios                                                  # needs a Mac
+```
+
+To look at it on a phone with Expo Go, use an address the phone can reach (your computer's IP):
+
+```sh
+uvicorn --factory relay.app:create_app --host 0.0.0.0 --port 8090      # main folder
+REALLYYOU_RELAY_URL=http://<your IP>:8090 npx expo start --go --clear  # app folder
 ```
 
 | Variable | Meaning |

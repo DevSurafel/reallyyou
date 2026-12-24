@@ -39,7 +39,7 @@ export function Router() {
   if (phase === "loading") return <View style={{ flex: 1, justifyContent: "center" }}><ActivityIndicator size="large" color={color.brand} /></View>;
   return (
     <View style={{ flex: 1, backgroundColor: color.page }}>
-      {isPreview && <View style={{ backgroundColor: color.ink, padding: 6 }}><P small tone="#FFFFFF">{t("preview")}</P></View>}
+      {isPreview && <View style={{ backgroundColor: color.ink, padding: 6, paddingTop: inset.top + 6 }}><P small tone="#FFFFFF">{t("preview")}</P></View>}
       {phase === "new" ? <WelcomeScreen /> : <Current route={route} />}
       {(notice || (phase === "ready" && !online)) && (
         <View style={{ padding: 12, paddingBottom: inset.bottom + 12 }}>

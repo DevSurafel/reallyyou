@@ -9,7 +9,7 @@
   "error.badCode": "That is not a ReallyYou code.",
   "error.self": "That code is from this phone. Scan the other person's phone.",
   "offline": "No connection right now",
-  "preview": "Browser preview. Not secure. For development only.",
+  "preview": "Preview. Not secure. For development only.",
 
   "welcome.title": "Is it really them?",
   "welcome.body": "Someone calls and asks for money. It sounds like family. ReallyYou asks the real person, on their own phone, before you do anything.",

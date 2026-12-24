@@ -1,4 +1,4 @@
-import { requireNativeModule } from "expo";
+import { requireOptionalNativeModule } from "expo";
 
 export type KeyLevel = "strongbox" | "tee" | "secure_enclave" | "software";
 export interface KeyInfo { publicKey: string; level: KeyLevel }
@@ -13,4 +13,5 @@ export interface ReallyYouKeysModule {
   /** Shows the system prompt, then returns a DER ECDSA-SHA256 signature in base64url. */
   sign(message: string, title: string): Promise<string>;
 }
-export default requireNativeModule<ReallyYouKeysModule>("ReallyYouKeys");
+/** null in Expo Go, which cannot load it. */
+export default requireOptionalNativeModule<ReallyYouKeysModule>("ReallyYouKeys");
