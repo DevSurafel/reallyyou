@@ -36,5 +36,10 @@ device.subscribe(async (e) => {
     idle(yes ? "You said yes." : "You said no.");
   }
 });
-await device.acceptOffer(uri, "Demo Market");
+try {
+  await device.acceptOffer(uri, "Demo Market");
+} catch (e) {
+  $("title").textContent = e.code === "relay" ? `The relay at ${relayUrl} is not answering. Start it, then make a new invite.` : "This invite does not work. Make a new one in the shop tab, then open the phone from there.";
+  throw e;
+}
 for (;;) await device.poll(10).catch(() => new Promise((r) => setTimeout(r, 1000)));

@@ -61,6 +61,7 @@ createServer(async (req, res) => {
     return Array.isArray(out) ? send(out[0], JSON.stringify(out[1])) : send(200, JSON.stringify(out));
   } catch (e) {
     console.error(e.message);
-    return send(500, JSON.stringify({ error: "Something went wrong. Nothing is confirmed." }));
+    const relay = { relay: `The relay at ${RELAY} is not answering. Start it, then try again.`, rate_limited: "Too many tries. The relay is limiting this computer. Wait a few minutes." }[e.code];
+    return send(relay ? 502 : 500, JSON.stringify({ error: `${relay ?? "Something went wrong."} Nothing is confirmed.` }));
   }
 }).listen(PORT, "127.0.0.1", () => console.log(`Demo marketplace: http://127.0.0.1:${PORT}   relay: ${RELAY}`));

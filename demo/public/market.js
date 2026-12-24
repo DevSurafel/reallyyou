@@ -13,10 +13,12 @@ async function refresh() {
   $("verify").hidden = contact !== "linked";
 }
 $("invite").onclick = async () => {
-  const { uri, qr } = await post("/api/contact/invite");
+  const { ok, uri, qr, error } = await post("/api/contact/invite").catch(() => ({ ok: false }));
+  $("invitemsg").textContent = ok ? "" : (error ?? "The demo server is not answering. Is it still running?");
+  $("invited").hidden = !ok;
+  if (!ok) return;
   $("qr").innerHTML = qr; // SVG made by our own server from our own link
   $("phone").href = `/phone#${encodeURIComponent(uri)}`;
-  $("invited").hidden = false;
 };
 $("confirm").onclick = async () => {
   const { ok } = await fetch("/api/contact/confirm", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: $("code").value }) }).then((r) => r.json());
