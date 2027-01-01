@@ -69,7 +69,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with: { name: e2e, path: /tmp/e2e }
       - name: Publish screenshots to a branch when asked to in the commit message
-        if: always() && contains(github.event.head_commit.message, '[shots]')
+        if: always() && github.event_name == 'workflow_dispatch'
         run: |
           cd /tmp/e2e && rm -rf peer && git init -q -b e2e-screenshots && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "E2E output of $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" e2e-screenshots
