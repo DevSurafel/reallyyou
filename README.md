@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/banner.png" alt="ReallyYou. Don't trust the voice. Confirm the request. One phone asks Mum about sending 2,500 USD. The next shows: Mum confirmed this exact request."></p>
+<p align="center"><img src="docs/images/banner.png" alt="ReallyYou. Don't trust the voice. Confirm the request. Two phones: on a green one Mum confirmed this exact request, on a red one Mum says this is not them"></p>
 
 <h1 align="center">ReallyYou</h1>
 
