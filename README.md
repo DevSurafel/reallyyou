@@ -1,6 +1,21 @@
-<h1><img src="app/assets/mark.svg" width="44" alt="" align="top"> ReallyYou</h1>
+<p align="center"><img src="docs/images/banner.png" alt="ReallyYou. Don't trust the voice. Confirm the request. One phone asks Mum about sending 2,500 USD. The next shows: Mum confirmed this exact request."></p>
 
-**Don't trust the voice. Confirm the request.**
+<h1 align="center">ReallyYou</h1>
+
+<p align="center">
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/ci.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/android.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/android.yml/badge.svg?branch=main" alt="Android emulator test"></a>
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/ios.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/ios.yml/badge.svg?branch=main" alt="iOS build"></a>
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/formal.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/formal.yml/badge.svg?branch=main" alt="Formal proofs"></a>
+</p>
+
+<p align="center">
+  <a href="#try-it">Try it</a> &nbsp;|&nbsp;
+  <a href="#how-a-check-works">How it works</a> &nbsp;|&nbsp;
+  <a href="spec/reallyyou-protocol.md">Protocol</a> &nbsp;|&nbsp;
+  <a href="docs/THREAT-MODEL.md">Threat model</a> &nbsp;|&nbsp;
+  <a href="#limitations">Limitations</a>
+</p>
 
 Someone calls. It sounds like your son, or your CEO, and they need money now. ReallyYou asks the real person, on their own phone: *"Are you asking Alice to send 2,500 USD to account ending 4471, for rent?"* You see a green tick only if they unlock their phone and say yes to **exactly that**.
 
@@ -8,11 +23,11 @@ It is an open protocol, with apps for families, a self-hosted bot for small team
 
 > **Status: 0.1, not audited, not in any app store.** The protocol, libraries, relay, app, bots and SDK work and are tested. Not tested yet: push delivery, Face ID and the Secure Enclave on a physical iPhone, a physical Android phone, and real Slack and Telegram workspaces. See [Limitations](#limitations).
 
-| Start a check | On the other phone | They said yes | They said no |
+| You ask | Their phone asks them | They said yes | They said no |
 |---|---|---|---|
 | ![Form with amount and payee](docs/screenshots/form.png) | ![Question with No and Yes side by side](docs/screenshots/incoming.png) | ![Green result with a tick](docs/screenshots/confirmed.png) | ![Red result with a cross](docs/screenshots/denied.png) |
 
-*Android emulator, release build.*
+*Real screens from the Android emulator.*
 
 ## The problem
 
