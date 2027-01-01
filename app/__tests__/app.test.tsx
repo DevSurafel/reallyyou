@@ -71,8 +71,8 @@ beforeEach(async () => {
 async function askForRent() {
   await press("Check someone");
   await press("Money");
-  await fireEvent.changeText(screen.getByLabelText("How much?"), "25,000");
-  await fireEvent.changeText(screen.getByLabelText("Currency (3 letters)"), "etb");
+  await fireEvent.changeText(screen.getByLabelText("How much?"), "2,500");
+  await fireEvent.changeText(screen.getByLabelText("Currency (3 letters)"), "usd");
   await fireEvent.changeText(screen.getByLabelText("Who gets it? (account or name)"), "account ending 4471");
   await press("Ask Mum's phone");
   await screen.findByText(/Asking Mum/);
@@ -91,11 +91,11 @@ test("needs a screen lock before it creates a key", async () => {
 test("a confirmed check shows the exact request and keeps a valid receipt", async () => {
   await paired();
   const asked = await askForRent();
-  expect(asked.request.fields).toEqual({ amount: "25000", currency: "ETB", payee: "account ending 4471" });
+  expect(asked.request.fields).toEqual({ amount: "2500", currency: "USD", payee: "account ending 4471" });
   screen.getByText(/Do not send money or codes while you wait/);
   await mum.answer(asked.hash, "yes");
   await screen.findByText(/Mum confirmed this exact request/, {}, { timeout: 4000 });
-  screen.getByText("25,000 ETB");
+  screen.getByText("2,500 USD");
   await press("Open the receipt");
   await screen.findByText("account ending 4471");
   expect(verifyReceipt(JSON.parse(mockState.state!).receipts[0]).answer).toBe("yes");

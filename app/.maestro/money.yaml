@@ -4,11 +4,11 @@ appId: org.reallyyou.app
 - tapOn: { id: check }
 - tapOn: { id: type-money_transfer }
 - tapOn: { id: field-amount }
-- inputText: "25000"
+- inputText: "2500"
 - pressKey: Enter # closes the keyboard
 - tapOn: { id: field-currency }
 - eraseText
-- inputText: ETB
+- inputText: USD
 - pressKey: Enter # closes the keyboard
 - tapOn: { id: field-payee }
 - inputText: ${PAYEE}

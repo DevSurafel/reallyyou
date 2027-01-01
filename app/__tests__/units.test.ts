@@ -11,7 +11,7 @@ test("money keeps every digit", () => {
   expect(["25000", "999", "1234567.50", "123456789012345.12345678"].map(money)).toEqual(["25,000", "999", "1,234,567.50", "123,456,789,012,345.12345678"]);
 });
 test("every request type has a question, and every signed field is shown", () => {
-  const fields = { money_transfer: { amount: "5", currency: "ETB", payee: "Pp" }, share_code: {}, access_change: { target: "Tt" }, bank_detail_change: { payee: "Pp", new_details: "Nn" }, presence: {}, other: { detail: "Dd" } };
+  const fields = { money_transfer: { amount: "5", currency: "USD", payee: "Pp" }, share_code: {}, access_change: { target: "Tt" }, bank_detail_change: { payee: "Pp", new_details: "Nn" }, presence: {}, other: { detail: "Dd" } };
   const fp = fingerprint(SoftwareSigner.generate().publicKey);
   for (const type of REQUEST_TYPES) for (const by of [{}, { requested_by: "Dana", reason: "Rr" }]) {
     const r = buildRequest({ type, fields: { ...fields[type], ...by } }, fp, fp, 1);

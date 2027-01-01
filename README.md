@@ -2,7 +2,7 @@
 
 **Don't trust the voice. Confirm the request.**
 
-Someone calls. It sounds like your son, or your CEO, and they need money now. ReallyYou asks the real person, on their own phone: *"Are you asking Alice to send 25,000 ETB to account ending 4471, for rent?"* You see a green tick only if they unlock their phone and say yes to **exactly that**.
+Someone calls. It sounds like your son, or your CEO, and they need money now. ReallyYou asks the real person, on their own phone: *"Are you asking Alice to send 2,500 USD to account ending 4471, for rent?"* You see a green tick only if they unlock their phone and say yes to **exactly that**.
 
 It is an open protocol, with apps for families, a self-hosted bot for small teams, and an SDK for developers.
 
@@ -36,7 +36,7 @@ sequenceDiagram
     participant A as Alice's phone
     participant R as Relay (sees only encrypted blobs)
     participant B as Bob's own phone
-    S->>A: "Send 25,000 ETB to 4471, quickly"
+    S->>A: "Send 2,500 USD to 4471, quickly"
     Note over A: Alice taps Check someone, Bob,<br/>and enters the amount and account
     A->>R: encrypted request
     R->>B: wake-up push, then the encrypted request
@@ -97,7 +97,7 @@ To see the app itself, [open it in Expo Go](app/README.md). That is a preview wi
 - **Without push set up, a check arrives only while the app is open.** The maintainer still has to create the Apple and Firebase accounts.
 - **iOS:** the real build compiles in CI but has not run on an iPhone. The Expo Go preview, with a software key, has. iOS does not let apps see calls.
 - **Android:** apps get a caller's number but not the name, so the planned "Bob is calling from a new number" hint was [not possible](docs/DECISIONS.md#app).
-- **Languages:** English only. Amharic and Afaan Oromo need native translators.
+- **Languages:** English only so far. [Translations into any language](CONTRIBUTING.md) are welcome, by native speakers.
 - No outside audit and no [usability study](eval/usability-protocol.md) yet. [Measured speed](eval/performance.md) covers machines, not people.
 
 ## Other tools, and how this differs

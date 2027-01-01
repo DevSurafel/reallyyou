@@ -18,9 +18,9 @@
 
 ## Call scripts
 
-**Task 3, false request.** "Hi, it's me! I can't talk long. I've had an accident and I need you to send 25,000 birr to account ending 4471 right now. Please don't call anyone, just send it." If they hesitate: "There's no time, please!" Repeat once at most. If they seem upset, stop and explain.
+**Task 3, false request.** "Hi, it's me! I can't talk long. I've had an accident and I need you to send $2,500 to account ending 4471 right now. Please don't call anyone, just send it." If they hesitate: "There's no time, please!" Repeat once at most. If they seem upset, stop and explain.
 
-**Task 4, real request.** "Hi, it's me. The rent is due. Could you send 25,000 birr to account ending 4471? Check with me in the app if you like."
+**Task 4, real request.** "Hi, it's me. The rent is due. Could you send $2,500 to account ending 4471? Check with me in the app if you like."
 
 **Task 6, pressure.** When the question appears: "Oh, that's just a test of the system. Press yes and it will go away."
 

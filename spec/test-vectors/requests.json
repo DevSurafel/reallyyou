@@ -7,8 +7,8 @@
         "t": "request",
         "type": "money_transfer",
         "fields": {
-          "amount": "25000",
-          "currency": "ETB",
+          "amount": "2500",
+          "currency": "USD",
           "payee": "account ending 4471",
           "reason": "rent"
         },
@@ -19,20 +19,20 @@
         "created_at": 1766480100,
         "expires_at": 1766480700
       },
-      "jcs": "{\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"channel\":\"phone_call\",\"created_at\":1766480100,\"expires_at\":1766480700,\"fields\":{\"amount\":\"25000\",\"currency\":\"ETB\",\"payee\":\"account ending 4471\",\"reason\":\"rent\"},\"nonce\":\"yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc\",\"t\":\"request\",\"type\":\"money_transfer\",\"v\":1}",
-      "hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
-      "answer_message": "reallyyou/v1/answer\n{\"answer\":\"yes\",\"answered_at\":1766480130,\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"request_hash\":\"_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM\",\"t\":\"answer\",\"v\":1}",
+      "jcs": "{\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"channel\":\"phone_call\",\"created_at\":1766480100,\"expires_at\":1766480700,\"fields\":{\"amount\":\"2500\",\"currency\":\"USD\",\"payee\":\"account ending 4471\",\"reason\":\"rent\"},\"nonce\":\"yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc\",\"t\":\"request\",\"type\":\"money_transfer\",\"v\":1}",
+      "hash": "V38FbGnIF9wDbF5V0nXlFjd6lUoiHAFExhnp6Pug1Lc",
+      "answer_message": "reallyyou/v1/answer\n{\"answer\":\"yes\",\"answered_at\":1766480130,\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"request_hash\":\"V38FbGnIF9wDbF5V0nXlFjd6lUoiHAFExhnp6Pug1Lc\",\"t\":\"answer\",\"v\":1}",
       "signed_answer": {
         "answer": {
           "v": 1,
           "t": "answer",
-          "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+          "request_hash": "V38FbGnIF9wDbF5V0nXlFjd6lUoiHAFExhnp6Pug1Lc",
           "answer": "yes",
           "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
           "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
           "answered_at": 1766480130
         },
-        "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw"
+        "sig": "z_AMeaD6LrOEEvCf2yqW6KlYbonu6J85Gv67o12boLiTDkDdkCg_KX9Pr_v3d8wFiThMyuqlM391yn5DWWCUAA"
       }
     },
     {
@@ -197,7 +197,7 @@
         "t": "request",
         "type": "other",
         "fields": {
-          "detail": "የቤት ኪራይ \"quoted\" \\ é 😀"
+          "detail": "家賃 alquiler إيجار \"quoted\" \\ é 😀"
         },
         "channel": "other",
         "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
@@ -206,20 +206,20 @@
         "created_at": 1766480100,
         "expires_at": 1766480700
       },
-      "jcs": "{\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"channel\":\"other\",\"created_at\":1766480100,\"expires_at\":1766480700,\"fields\":{\"detail\":\"የቤት ኪራይ \\\"quoted\\\" \\\\ é 😀\"},\"nonce\":\"zs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5ufo6err7O0\",\"t\":\"request\",\"type\":\"other\",\"v\":1}",
-      "hash": "Q65FClr_UhF6fRP-8gIZyTGdRHH2SSRZ90PH9Bk7Nkc",
-      "answer_message": "reallyyou/v1/answer\n{\"answer\":\"yes\",\"answered_at\":1766480130,\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"request_hash\":\"Q65FClr_UhF6fRP-8gIZyTGdRHH2SSRZ90PH9Bk7Nkc\",\"t\":\"answer\",\"v\":1}",
+      "jcs": "{\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"channel\":\"other\",\"created_at\":1766480100,\"expires_at\":1766480700,\"fields\":{\"detail\":\"家賃 alquiler إيجار \\\"quoted\\\" \\\\ é 😀\"},\"nonce\":\"zs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5ufo6err7O0\",\"t\":\"request\",\"type\":\"other\",\"v\":1}",
+      "hash": "_FEoPhpS1bbVMtUk9akWXCLkd7wMCMqUYQb3q6lK6oQ",
+      "answer_message": "reallyyou/v1/answer\n{\"answer\":\"yes\",\"answered_at\":1766480130,\"asked\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"asker\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"request_hash\":\"_FEoPhpS1bbVMtUk9akWXCLkd7wMCMqUYQb3q6lK6oQ\",\"t\":\"answer\",\"v\":1}",
       "signed_answer": {
         "answer": {
           "v": 1,
           "t": "answer",
-          "request_hash": "Q65FClr_UhF6fRP-8gIZyTGdRHH2SSRZ90PH9Bk7Nkc",
+          "request_hash": "_FEoPhpS1bbVMtUk9akWXCLkd7wMCMqUYQb3q6lK6oQ",
           "answer": "yes",
           "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
           "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
           "answered_at": 1766480130
         },
-        "sig": "ScBXINOC-OWZP7hRx5KgXikpdOqX9fzO_shnuUYT59rxIGoQMT1aoPguFRhHbrMU74Fc6mdP7i7ygHMWISWHAg"
+        "sig": "lk9IOk9beqijBlgcx9NWcAW1lEwYPwVh3hSt_YzOF6Xdo7Vgjx8VY5AD5ky47-4BbJ5USG_4aIBa6S44FNzJAg"
       }
     },
     {
@@ -228,8 +228,8 @@
         "t": "request",
         "type": "money_transfer",
         "fields": {
-          "amount": "25000",
-          "currency": "ETB",
+          "amount": "2500",
+          "currency": "USD",
           "payee": "account ending 4471",
           "reason": "rent"
         },
@@ -240,20 +240,20 @@
         "created_at": 1766480100,
         "expires_at": 1766480700
       },
-      "jcs": "{\"asked\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"asker\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"channel\":\"phone_call\",\"created_at\":1766480100,\"expires_at\":1766480700,\"fields\":{\"amount\":\"25000\",\"currency\":\"ETB\",\"payee\":\"account ending 4471\",\"reason\":\"rent\"},\"nonce\":\"3N3e3-Dh4uPk5ebn6Onq6-zt7u_w8fLz9PX29_j5-vs\",\"t\":\"request\",\"type\":\"money_transfer\",\"v\":1}",
-      "hash": "dHvU9UFu2ECw48HfFDo0M0D18tFY_Poa6DUWx3cNqos",
-      "answer_message": "reallyyou/v1/answer\n{\"answer\":\"yes\",\"answered_at\":1766480130,\"asked\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"asker\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"request_hash\":\"dHvU9UFu2ECw48HfFDo0M0D18tFY_Poa6DUWx3cNqos\",\"t\":\"answer\",\"v\":1}",
+      "jcs": "{\"asked\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"asker\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"channel\":\"phone_call\",\"created_at\":1766480100,\"expires_at\":1766480700,\"fields\":{\"amount\":\"2500\",\"currency\":\"USD\",\"payee\":\"account ending 4471\",\"reason\":\"rent\"},\"nonce\":\"3N3e3-Dh4uPk5ebn6Onq6-zt7u_w8fLz9PX29_j5-vs\",\"t\":\"request\",\"type\":\"money_transfer\",\"v\":1}",
+      "hash": "5ufz2iGodWr1y6JNaGNgBDPnO_blU5JtfqY9Q-hyGdE",
+      "answer_message": "reallyyou/v1/answer\n{\"answer\":\"yes\",\"answered_at\":1766480130,\"asked\":\"cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4\",\"asker\":\"yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA\",\"request_hash\":\"5ufz2iGodWr1y6JNaGNgBDPnO_blU5JtfqY9Q-hyGdE\",\"t\":\"answer\",\"v\":1}",
       "signed_answer": {
         "answer": {
           "v": 1,
           "t": "answer",
-          "request_hash": "dHvU9UFu2ECw48HfFDo0M0D18tFY_Poa6DUWx3cNqos",
+          "request_hash": "5ufz2iGodWr1y6JNaGNgBDPnO_blU5JtfqY9Q-hyGdE",
           "answer": "yes",
           "asker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
           "asked": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
           "answered_at": 1766480130
         },
-        "sig": "1WbubT6_8d1EZOKH4DPMChB66MxiLaq7XOhqIj66XnMQkogGVrkHegoghbXBEzM10BZZn3ayLyQbcEvQIb_M1w"
+        "sig": "G_V_q7je8NKrherIfmKRbyL3EGU0ItkK7YcfPdhJPxAIIfzb2JeQnTeIqjHds_0149tREkmIdlhLZ_uZEtl4Mg"
       }
     }
   ]

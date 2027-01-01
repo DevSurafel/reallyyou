@@ -95,7 +95,7 @@
   "check.send": "Ask {name}'s phone",
   "check.missing": "Fill in the amount, the currency and who gets it.",
   "check.missingOther": "Fill in the details first.",
-  "check.badField": "Check the details. Use a plain number for the amount, such as 25000 or 99.50.",
+  "check.badField": "Check the details. Use a plain number for the amount, such as 2500 or 99.50.",
 
   "result.waiting": "Asking {name}…",
   "result.waitingBody": "Do nothing yet. Do not send money or codes while you wait.",

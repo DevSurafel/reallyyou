@@ -49,7 +49,7 @@ describe("crypto", () => {
     expect(() => ry.sealOpen(ry.boxKeyPair(), new Uint8Array(5))).toThrow(code("decrypt_failed"));
   });
   it("largest allowed request fits in one blob", () => {
-    const fp = ry.b64u(new Uint8Array(32)), big = (n: number) => "ሀ".repeat(Math.floor(n / 3));
+    const fp = ry.b64u(new Uint8Array(32)), big = (n: number) => "家".repeat(Math.floor(n / 3));
     const r = ry.buildRequest({ type: "bank_detail_change", fields: { payee: big(200), new_details: big(200), reason: big(300), requested_by: big(100) } }, fp, fp, 1);
     expect(ry.sealLinkMessage(fp, "x", fp, { t: "check_request", request: r })).toHaveLength(ry.BLOB_BYTES);
   });

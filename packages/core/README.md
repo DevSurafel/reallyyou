@@ -11,7 +11,7 @@ await me.poll();                                              // Bob's reply
 await me.confirmSafetyCode(me.links[0]!.id, true);            // after both of you compared it
 const c = await me.check(me.links[0]!.id, {
   type: "money_transfer", channel: "phone_call",
-  fields: { amount: "25000", currency: "ETB", payee: "account ending 4471" },
+  fields: { amount: "2500", currency: "USD", payee: "account ending 4471" },
 });
 await me.poll(20);
 me.checks.find((x) => x.hash === c.hash)!.status;             // "waiting" | "confirmed" | "denied" | "no_answer" | "send_failed"

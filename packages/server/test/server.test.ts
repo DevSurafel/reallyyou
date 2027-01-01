@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { type Action, FileStore, signerFromFile, Verifier } from "../src/index.js";
 import { Clock, FakeRelay } from "../../core/test/helpers.js";
 
-const PAY: Action = { type: "money_transfer", fields: { amount: "4200", currency: "ETB", payee: "Kebede, account ending 0912" } };
+const PAY: Action = { type: "money_transfer", fields: { amount: "420", currency: "USD", payee: "Jordan, account ending 0912" } };
 let v: Verifier, phone: Device, clock: Clock;
 beforeEach(async () => {
   await ready();
@@ -48,7 +48,7 @@ describe("Verifier", () => {
     expect(phone.incoming[0]!.request.fields).toEqual({ ...PAY.fields, requested_by: "Demo Market" });
     expect(v.get("a1", s.id)!.status).toBe("confirmed");
     expect(await v.consume("a1", s.id, { ...PAY, fields: { ...PAY.fields, payee: "Someone else" } })).toBe(false);
-    expect(await v.consume("a1", s.id, { ...PAY, fields: { ...PAY.fields, amount: "42000" } })).toBe(false);
+    expect(await v.consume("a1", s.id, { ...PAY, fields: { ...PAY.fields, amount: "4200" } })).toBe(false);
     expect(await v.consume("a2", s.id, PAY)).toBe(false);
     expect((await Promise.all([v.consume("a1", s.id, PAY), v.consume("a1", s.id, PAY)])).filter(Boolean)).toHaveLength(1);
     expect(verifyReceipt(v.receipt("a1", s.id)).answer).toBe("yes");

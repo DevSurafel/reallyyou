@@ -1,7 +1,7 @@
 import type { CheckRequest } from "@reallyyou/core";
 import { type Key, t } from "./i18n";
 
-/** "25000.5" -> "25,000.5". Works on the text, so no digits are ever rounded. */
+/** "2500.5" -> "2,500.5". Works on the text, so no digits are ever rounded. */
 export const money = (amount: string): string => amount.replace(/^\d+/, (d) => d.replace(/\B(?=(\d{3})+$)/g, ","));
 
 export function question(r: CheckRequest, asker: string): string {

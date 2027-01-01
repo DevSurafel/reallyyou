@@ -1,5 +1,5 @@
 /**
- * <reallyyou-verify start="/api/orders/7/verify" contact="Abel"></reallyyou-verify>
+ * <reallyyou-verify start="/api/orders/7/verify" contact="Sam"></reallyyou-verify>
  *
  * POST {start}      -> { id, status, expiresAt }
  * GET  {start}/{id} -> { id, status, expiresAt }

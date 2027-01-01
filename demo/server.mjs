@@ -16,7 +16,7 @@ const verifier = await Verifier.open({
 void verifier.listen(new AbortController().signal);
 
 const ACCOUNT = "almaz";
-const order = { amount: "42000", currency: "ETB", payee: "Kebede T., account ending 0912", reason: "Order 7: used laptop", paid: false };
+const order = { amount: "420", currency: "USD", payee: "Jordan P., account ending 0912", reason: "Order 7: used laptop", paid: false };
 /** Always built from the server's own record, at the moment it is needed. */
 const action = () => ({ type: "money_transfer", fields: { amount: order.amount, currency: order.currency, payee: order.payee, reason: order.reason } });
 

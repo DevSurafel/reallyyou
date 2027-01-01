@@ -7,7 +7,7 @@ from reallyyou import Device, FileStore, HttpRelay, MemoryStore, ReallyYouError,
 from reallyyou.encoding import b64u, jcs, parse_canonical, unb64u
 from reallyyou.request import build_request, sign_answer
 
-RENT = {"amount": "25000", "currency": "ETB", "payee": "account ending 4471", "reason": "rent"}
+RENT = {"amount": "2500", "currency": "USD", "payee": "account ending 4471", "reason": "rent"}
 
 
 class FakeRelay:

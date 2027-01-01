@@ -50,4 +50,4 @@ export async function pair(a: Device, b: Device, mode: "in_person" | "remote" = 
   }
   return { la, lb };
 }
-export const RENT = { type: "money_transfer" as const, channel: "phone_call" as const, fields: { amount: "25000", currency: "ETB", payee: "account ending 4471", reason: "rent" } };
+export const RENT = { type: "money_transfer" as const, channel: "phone_call" as const, fields: { amount: "2500", currency: "USD", payee: "account ending 4471", reason: "rent" } };

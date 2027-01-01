@@ -9,7 +9,7 @@ from reallyyou import Device, HttpRelay, ReallyYouError, SoftwareSigner
 from relay.app import create_app
 from relay.config import Config
 
-RENT = {"amount": "25000", "currency": "ETB", "payee": "account ending 4471", "reason": "rent-secret"}
+RENT = {"amount": "2500", "currency": "USD", "payee": "account ending 4471", "reason": "rent-secret"}
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def test_check(net):
     db = sqlite3.connect(path)
     stored = b"".join(bytes(r[0]) for r in db.execute("SELECT blob FROM message"))
     assert stored
-    for word in (b"rent-secret", b"25000", b"4471", b"Bob", b"Alice", link.encode()):
+    for word in (b"rent-secret", b"2500", b"4471", b"Bob", b"Alice", link.encode()):
         assert word not in stored
     b.poll()
     b.answer(h, "yes")

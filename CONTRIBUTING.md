@@ -23,7 +23,7 @@ Never commit keys, `google-services.json` or `.env` files. CI must pass before m
 
 ## Translate
 
-Copy the keys from `app/src/strings/en.json`. Amharic (`am.json`) and Afaan Oromo (`om.json`) are waiting. Please translate only into your first language, and have a second native speaker read it: these texts guide people in an emergency. Remove the `_status` line when both of you are satisfied.
+Copy the keys from `app/src/strings/en.json`. Any language is welcome. Name the file by its two-letter code, such as `es.json`, and add it to `app/src/i18n.ts`. Please translate only into your first language, and have a second native speaker read it: these texts guide people in an emergency. Remove the `_status` line when both of you are satisfied.
 
 ## Implement the protocol in your app
 
