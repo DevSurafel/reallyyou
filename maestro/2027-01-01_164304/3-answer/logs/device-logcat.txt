@@ -1,0 +1,219 @@
+--------- beginning of main
+01-01 16:43:08.924 I/RoleService(  503): Granting default roles...
+01-01 16:43:09.021 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:09.023 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.023 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.045 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:09.059 D/Maestro ( 3258): View hierarchy received in 38 ms
+01-01 16:43:09.165 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:09.166 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.166 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.178 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:09.191 D/Maestro ( 3258): View hierarchy received in 26 ms
+--------- beginning of system
+01-01 16:43:09.248 D/WindowManager(  503): captureDisplay
+01-01 16:43:09.259 I/hwservicemanager(  133): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 16:43:09.260 I/Gralloc4( 3246): mapper 4.x is not supported
+--------- beginning of kernel
+01-01 16:43:09.440 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 16:43:09.286 D/libEGL  ( 3246): loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 16:43:09.287 D/libEGL  ( 3246): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 16:43:09.288 D/libEGL  ( 3246): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 16:43:09.299 W/OpenGLRenderer( 3246): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 16:43:09.531 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:09.532 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.532 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.554 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:09.569 D/Maestro ( 3258): View hierarchy received in 38 ms
+01-01 16:43:09.598 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:09.601 D/UiDevice( 3258): Waiting 500ms for window update of package org.reallyyou.app.
+01-01 16:43:09.683 D/StatusBarIconController(  793): ignoring old pipeline callback because the new wifi icon is enabled
+01-01 16:43:10.102 W/UiDevice( 3258): Timed out waiting 500ms on window update.
+01-01 16:43:10.102 W/UiDevice( 3258): java.util.concurrent.TimeoutException: Expected event not received within: 500 ms among: []
+01-01 16:43:10.102 W/UiDevice( 3258): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at androidx.test.uiautomator.UiDevice.waitForWindowUpdate(UiDevice.java:1253)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at dev.mobile.maestro.Service.isWindowUpdating(MaestroDriverService.kt:368)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at maestro_android.MaestroDriverGrpc$MethodHandlers.invoke(MaestroDriverGrpc.java:1008)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:182)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:356)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:879)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 16:43:10.102 W/UiDevice( 3258): 	at java.lang.Thread.run(Thread.java:1012)
+01-01 16:43:10.158 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:10.160 D/UiDevice( 3258): Waiting 500ms for window update of package org.reallyyou.app.
+01-01 16:43:10.591 I/netd    (  323): tetherGetStats() -> {[]} <0.38ms>
+01-01 16:43:10.592 I/netd    (  323): bandwidthSetGlobalAlert(2097152) <0.12ms>
+01-01 16:43:10.594 I/netd    (  323): bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+01-01 16:43:10.595 I/netd    (  323): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.33ms>
+01-01 16:43:10.661 W/UiDevice( 3258): Timed out waiting 500ms on window update.
+01-01 16:43:10.661 W/UiDevice( 3258): java.util.concurrent.TimeoutException: Expected event not received within: 500 ms among: []
+01-01 16:43:10.661 W/UiDevice( 3258): 	at android.app.UiAutomation.executeAndWaitForEvent(UiAutomation.java:1071)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at androidx.test.uiautomator.UiDevice.waitForWindowUpdate(UiDevice.java:1253)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at dev.mobile.maestro.Service.isWindowUpdating(MaestroDriverService.kt:368)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at maestro_android.MaestroDriverGrpc$MethodHandlers.invoke(MaestroDriverGrpc.java:1008)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:182)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:356)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:879)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 16:43:10.661 W/UiDevice( 3258): 	at java.lang.Thread.run(Thread.java:1012)
+01-01 16:43:10.722 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:10.722 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:10.723 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:10.735 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:10.748 D/Maestro ( 3258): View hierarchy received in 26 ms
+01-01 16:43:10.838 D/EGL_emulation( 2723): app_time_stats: avg=435.16ms min=18.26ms max=4909.76ms count=12
+01-01 16:43:10.937 D/audioserver(  382): FGS Logger Transaction failed
+01-01 16:43:10.937 D/audioserver(  382): -129
+01-01 16:43:10.939 W/WindowOnBackDispatcher( 2723): OnBackInvokedCallback is not enabled for the application.
+01-01 16:43:10.939 W/WindowOnBackDispatcher( 2723): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 16:43:10.941 D/BiometricService/PreAuthInfo(  503): Package: org.reallyyou.app Sensor ID: 4 Modality: 8 Status: 7
+01-01 16:43:10.941 D/BiometricService/PreAuthInfo(  503): Package: org.reallyyou.app Sensor ID: 0 Modality: 2 Status: 7
+01-01 16:43:10.942 D/BiometricService/PreAuthInfo(  503): getCanAuthenticateInternal Modality: 1 AuthenticatorStatus: 1
+01-01 16:43:10.942 D/BiometricService(  503): handleAuthenticate: modality(1), status(0), preAuthInfo: BiometricRequested: true, StrengthRequested: 15, CredentialRequested: true, Eligible:{}, Ineligible:{ID(4), oemStrength: 15, updatedStrength: 15, modality 8, state: 0, cookie: 0:7 ID(0), oemStrength: 15, updatedStrength: 15, modality 2, state: 0, cookie: 0:7 }, CredentialAvailable: true,  requestId: 2 promptInfo.isIgnoreEnrollmentState: false
+01-01 16:43:10.942 D/BiometricService(  503): Creating authSession with authRequest: BiometricRequested: true, StrengthRequested: 15, CredentialRequested: true, Eligible:{}, Ineligible:{ID(4), oemStrength: 15, updatedStrength: 15, modality 8, state: 0, cookie: 0:7 ID(0), oemStrength: 15, updatedStrength: 15, modality 2, state: 0, cookie: 0:7 }, CredentialAvailable: true, 
+01-01 16:43:10.942 D/BiometricService/AuthSession(  503): Creating AuthSession with: BiometricRequested: true, StrengthRequested: 15, CredentialRequested: true, Eligible:{}, Ineligible:{ID(4), oemStrength: 15, updatedStrength: 15, modality 8, state: 0, cookie: 0:7 ID(0), oemStrength: 15, updatedStrength: 15, modality 2, state: 0, cookie: 0:7 }, CredentialAvailable: true, 
+01-01 16:43:10.943 D/AuthController(  793): showAuthenticationDialog, authenticators: 32768, sensorIds: , credentialAllowed: true, requireConfirmation: false, operationId: -5463648253509167343, requestId: 2
+01-01 16:43:10.944 D/AuthController(  793): userId: 0 savedState: null mCurrentDialog: null newDialog: com.android.systemui.biometrics.AuthContainerView{c420102 VFE...... .F....I. 0,0-0,0}
+01-01 16:43:10.977 W/WindowOnBackDispatcher(  793): OnBackInvokedCallback is not enabled for the application.
+01-01 16:43:10.977 W/WindowOnBackDispatcher(  793): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 16:43:10.979 D/CoreBackPreview(  503): Window{38ce2bf u0 BiometricPrompt}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@47cbdb6, mPriority=0, mIsAnimationCallback=false}
+01-01 16:43:11.002 W/AuthController(  793): Task stack changed, current client: org.reallyyou.app
+01-01 16:43:11.009 W/WindowOnBackDispatcher(  793): OnBackInvokedCallback is not enabled for the application.
+01-01 16:43:11.009 W/WindowOnBackDispatcher(  793): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 16:43:11.056 I/ImeTracker(  793): com.android.systemui:4d178462: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+01-01 16:43:11.057 D/InputMethodManager(  793): showSoftInput() view=android.widget.ImeAwareEditText{fd46074 VFED..CL. .F...... 267,0-813,196 #7f0a03d9 app:id/lockPassword aid=1} flags=0 reason=SHOW_SOFT_INPUT
+01-01 16:43:11.058 W/ProcessStats(  503): Tracking association SourceState{6df273d system/1000 BFgs #856} whose proc state 4 is better than process ProcessState{6d000c9 com.android.inputmethod.latin/10109 pkg=com.android.inputmethod.latin} proc state 6 (0 skipped)
+01-01 16:43:11.165 D/EGL_emulation(  793): app_time_stats: avg=6980.82ms min=6980.82ms max=6980.82ms count=1
+01-01 16:43:11.170 D/audioserver(  382): FGS Logger Transaction failed
+01-01 16:43:11.170 D/audioserver(  382): -129
+01-01 16:43:11.175 I/LatinIME( 1396): Starting input. Cursor position = 0,0
+01-01 16:43:11.223 D/EGL_emulation(  793): app_time_stats: avg=7605.85ms min=7605.85ms max=7605.85ms count=1
+01-01 16:43:11.271 W/FrameTracker(  793): Missed App frame:UNKNOWN: 24, 82878, 0, CUJ=J<BIOMETRIC_PROMPT_TRANSITION::show>
+01-01 16:43:11.271 W/FrameTracker(  793): Missed SF frame:UNKNOWN: 24, 82878, 0, CUJ=J<BIOMETRIC_PROMPT_TRANSITION::show>
+01-01 16:43:11.271 W/FrameTracker(  793): Missing HWUI jank callback for vsyncId: 82878, CUJ=J<BIOMETRIC_PROMPT_TRANSITION::show>
+01-01 16:43:11.320 D/CoreBackPreview(  503): Window{38ce2bf u0 BiometricPrompt}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@164c545, mPriority=0, mIsAnimationCallback=false}
+01-01 16:43:11.437 D/InsetsController(  793): show(ime(), fromIme=true)
+01-01 16:43:11.470 I/ImeTracker(  793): com.android.systemui:4d178462: onShown
+01-01 16:43:11.473 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:11.476 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:11.477 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:11.477 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:11.528 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@200e0e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(540, 2389 - 540, 2389); boundsInWindow: Rect(540, 2389 - 540, 2389); packageName: com.android.systemui; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.systemui:id/biometric_scrollview; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:11.568 D/Maestro ( 3258): View hierarchy received in 92 ms
+01-01 16:43:12.071 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:12.073 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:12.073 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:12.086 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@200e0e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(540, 2389 - 540, 2389); boundsInWindow: Rect(540, 2389 - 540, 2389); packageName: com.android.systemui; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.systemui:id/biometric_scrollview; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:12.098 D/Maestro ( 3258): View hierarchy received in 27 ms
+01-01 16:43:12.121 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:12.122 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:12.122 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:12.128 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@200e0e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(540, 2389 - 540, 2389); boundsInWindow: Rect(540, 2389 - 540, 2389); packageName: com.android.systemui; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.systemui:id/biometric_scrollview; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:12.141 D/Maestro ( 3258): View hierarchy received in 20 ms
+01-01 16:43:12.188 D/WindowManager(  503): captureDisplay
+01-01 16:43:12.223 W/System  ( 3246): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-01 16:43:12.224 W/System  ( 3246): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-01 16:43:12.224 W/System  ( 3246): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-01 16:43:12.224 W/System  ( 3246): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-01 16:43:12.224 W/System  ( 3246): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-01 16:43:12.224 W/System  ( 3246): A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+01-01 16:43:12.224 W/System  ( 3246): java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+01-01 16:43:12.224 W/System  ( 3246): 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+01-01 16:43:12.224 W/System  ( 3246): 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+01-01 16:43:12.224 W/System  ( 3246): 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+01-01 16:43:12.320 D/Maestro ( 3258): Inputting text
+01-01 16:43:12.320 D/Maestro ( 3258): 49
+01-01 16:43:12.368 D/EGL_emulation(  793): app_time_stats: avg=195.10ms min=29.81ms max=492.23ms count=7
+01-01 16:43:12.381 D/EGL_emulation( 2723): app_time_stats: avg=771.51ms min=118.85ms max=1424.17ms count=2
+01-01 16:43:12.436 D/EGL_emulation(  793): app_time_stats: avg=606.07ms min=312.70ms max=899.44ms count=2
+01-01 16:43:12.466 D/Maestro ( 3258): 50
+01-01 16:43:12.617 D/Maestro ( 3258): 51
+01-01 16:43:12.884 D/ActivityManager(  503): freezing 1522 com.android.documentsui
+01-01 16:43:12.946 D/ActivityManager(  503): freezing 1730 android.process.media
+01-01 16:43:12.975 W/FileUtils(  503): Failed to chmod(AtomicFile[/data/system_de/0/system/game-manager-service.xml]): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+01-01 16:43:12.982 W/system_server(  503): Long monitor contention with owner PackageManager (553) at void com.android.server.pm.permission.LegacyPermissionSettings.writePermissionTrees(com.android.modules.utils.TypedXmlSerializer)(LegacyPermissionSettings.java:150) waiters=0 in com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean) for 298ms
+01-01 16:43:13.158 I/logd    (    0): start watching /data/system/packages.list ...
+01-01 16:43:13.171 I/logd    (    0): ReadPackageList, total packages: 151
+01-01 16:43:13.107 D/Maestro ( 3258): 52
+01-01 16:43:13.655 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:13.656 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:13.656 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:13.667 D/EGL_emulation(  793): app_time_stats: avg=121.78ms min=19.32ms max=457.20ms count=10
+01-01 16:43:13.671 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@200e0e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(540, 2389 - 540, 2389); boundsInWindow: Rect(540, 2389 - 540, 2389); packageName: com.android.systemui; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.systemui:id/biometric_scrollview; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:13.700 D/Maestro ( 3258): View hierarchy received in 45 ms
+01-01 16:43:13.739 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:13.740 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:13.740 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:13.745 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@200e0e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(540, 2389 - 540, 2389); boundsInWindow: Rect(540, 2389 - 540, 2389); packageName: com.android.systemui; className: android.widget.ScrollView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.systemui:id/biometric_scrollview; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:13.758 D/Maestro ( 3258): View hierarchy received in 19 ms
+01-01 16:43:13.785 I/LockSettingsService(  503): Verifying lockscreen credential for user 0
+01-01 16:43:13.798 D/BiometricDeferredQueue(  503): Fingerprint addPendingLockoutResetForUser: 0
+01-01 16:43:13.798 I/LockSettingsService(  503): Successfully verified lockscreen credential for user 0
+01-01 16:43:13.799 I/keystore2(  155): system/security/keystore2/src/authorization.rs:143 - on_lock_screen_event(r#UNLOCK, user_id=0, password.is_some()=true, unlocking_sids=None)
+01-01 16:43:13.799 I/keystore2(  155): system/security/keystore2/src/super_key.rs:1141 - Trying to unlock when already unlocked.
+01-01 16:43:13.799 D/LockSettingsService(  503): CE storage for user 0 is already unlocked
+01-01 16:43:13.799 D/LockSettingsService(  503): unlockUser finished
+01-01 16:43:13.799 D/SystemServerTiming(  503): finishUserUnlocking-0
+01-01 16:43:13.799 V/SystemServerTiming(  503): finishUserUnlocking-0 took to complete: 0ms
+01-01 16:43:13.799 D/LockSettingsService(  503): unlockUser finished
+01-01 16:43:13.799 D/BiometricDeferredQueue(  503): Processing pending resetLockouts(Generic)
+01-01 16:43:13.799 D/BiometricDeferredQueue(  503): Resetting biometric lockout for user: 0
+01-01 16:43:13.799 I/LockSettingsService(  503): Sending vendor auth secret to IAuthSecret HAL as user: 0
+01-01 16:43:13.800 D/BiometricService(  503): resetLockout(userId=0, hat=present)
+01-01 16:43:13.801 I/ImeTracker(  793): com.android.systemui:8b31da1e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-01 16:43:13.801 D/OomAdjuster(  503): Not killing cached processes
+01-01 16:43:13.802 I/ImeTracker(  793): com.android.systemui:b943e55e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 16:43:13.802 I/ImeTracker(  793): com.android.systemui:a5885b45: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 16:43:13.803 I/ImeTracker(  503): com.android.systemui:a5885b45: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 16:43:13.803 W/WindowOnBackDispatcher(  793): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@66088217 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@72e8246
+01-01 16:43:13.803 I/ImeTracker(  793): com.android.systemui:8b31da1e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 16:43:13.805 D/CoreBackPreview(  503): Window{38ce2bf u0 BiometricPrompt}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@85982f0, mPriority=0, mIsAnimationCallback=false}
+01-01 16:43:13.817 D/AuthContainerView(  793): pendingCallback: 7
+01-01 16:43:13.817 D/AuthController(  793): onDialogDismissed: 7
+01-01 16:43:13.818 W/WindowOnBackDispatcher(  793): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@66e8275
+01-01 16:43:13.818 D/CoreBackPreview(  503): Window{38ce2bf u0 BiometricPrompt}: Setting back callback null
+01-01 16:43:13.818 I/AuthDialogPanelInteractionDetector(  793): Disable dectector
+01-01 16:43:13.819 W/OpenGLRenderer(  793): Incorrectly called buildLayer on View: AuthContainerView, destroying layer...
+01-01 16:43:13.824 I/ImeTracker(  793): com.android.systemui:b943e55e: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+01-01 16:43:13.824 V/BiometricService/AuthSession(  503): Dismissed! Modality: 0, User: 0, IsCrypto: true, Action: 2, Client: 2, Reason: 7, Error: 0, Latency: 1798821793824
+01-01 16:43:13.825 E/BiometricService/AuthSession(  503): mTokenEscrow is null
+01-01 16:43:13.825 I/ImeTracker(  793): com.android.systemui:2ed2baeb: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 16:43:13.825 I/ImeTracker(  793): com.android.systemui:2ed2baeb: onFailed at PHASE_CLIENT_VIEW_SERVED
+01-01 16:43:13.826 W/InputManager-JNI(  503): Input channel object '38ce2bf BiometricPrompt (client)' was disposed without first being removed with the input manager!
+01-01 16:43:13.828 W/WindowOnBackDispatcher( 2723): OnBackInvokedCallback is not enabled for the application.
+01-01 16:43:13.828 W/WindowOnBackDispatcher( 2723): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-01 16:43:13.922 D/EGL_emulation(  793): app_time_stats: avg=1486.25ms min=1486.25ms max=1486.25ms count=1
+01-01 16:43:13.922 I/ImeTracker(  503): com.android.systemui:b943e55e: setFinished on previously finished token at PHASE_NOT_SET with STATUS_SUCCESS
+01-01 16:43:13.922 I/ImeTracker(  793): com.android.systemui:b943e55e: onHidden
+01-01 16:43:13.926 V/WindowManager(  503): Unknown focus tokens, dropping reportFocusChanged
+01-01 16:43:13.929 D/TrafficStats( 2723): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+01-01 16:43:13.980 I/ImeTracker(  503): org.reallyyou.app:90efde4e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 16:43:13.980 I/ImeTracker(  503): org.reallyyou.app:90efde4e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 16:43:14.000 D/android.hardware.audio@7.1-impl.ranchu(  329): threadLoop: entering standby, frames: 5333376
+01-01 16:43:14.003 D/EGL_emulation( 2723): app_time_stats: avg=798.00ms min=30.84ms max=1565.16ms count=2
+01-01 16:43:14.004 D/EGL_emulation(  793): app_time_stats: avg=1419.34ms min=76.71ms max=2761.98ms count=2
+01-01 16:43:14.042 W/Looper  (  793): Slow delivery took 38ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.phone.PipController$$ExternalSyntheticLambda1@81d6452 m=0
+01-01 16:43:14.187 D/StatusBarIconController(  793): ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 16:43:14.432 W/Looper  (  793): Drained
+01-01 16:43:14.481 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:14.482 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:14.482 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:14.505 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:14.524 D/Maestro ( 3258): View hierarchy received in 43 ms
+01-01 16:43:15.082 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:15.083 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:15.084 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:15.084 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:15.092 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:15.102 D/Maestro ( 3258): View hierarchy received in 19 ms
+01-01 16:43:15.115 D/Maestro ( 3258): Requesting view hierarchy
+01-01 16:43:15.116 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:15.116 W/QueryController( 3258): Could not detect idle state.
+01-01 16:43:15.122 I/Maestro ( 3258): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ea9; boundsInParent: Rect(0, 0 - 1080, 126); boundsInScreen: Rect(0, 2274 - 1080, 2400); boundsInWindow: Rect(0, 2274 - 1080, 2400); packageName: org.reallyyou.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/navigationBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 16:43:15.133 D/Maestro ( 3258): View hierarchy received in 18 ms

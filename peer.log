@@ -1,0 +1,7 @@
+paired, code 079 319 056
+asked money_transfer {"amount":"2500","currency":"USD","payee":"account ending 4471"}
+asked money_transfer {"amount":"2500","currency":"USD","payee":"DENY account"}
+asked money_transfer {"amount":"2500","currency":"USD","payee":"account ending 4471"}
+asked money_transfer {"amount":"2500","currency":"USD","payee":"account ending 4471"}
+asked money_transfer {"amount":"2500","currency":"USD","payee":"SILENT account"}
+sent a check
