@@ -1,3 +1,7 @@
+import { AtkinsonHyperlegibleNext_400Regular } from "@expo-google-fonts/atkinson-hyperlegible-next/400Regular";
+import { AtkinsonHyperlegibleNext_600SemiBold } from "@expo-google-fonts/atkinson-hyperlegible-next/600SemiBold";
+import { AtkinsonHyperlegibleNext_700Bold } from "@expo-google-fonts/atkinson-hyperlegible-next/700Bold";
+import { useFonts } from "expo-font";
 import * as Linking from "expo-linking";
 import { useEffect } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
@@ -31,15 +35,17 @@ export function Router() {
   const { phase, notice, setNotice, online } = useSession();
   const { route, go } = useNav();
   const inset = useSafeAreaInsets();
+  const [fonts, fontError] = useFonts({ AtkinsonHyperlegibleNext_400Regular, AtkinsonHyperlegibleNext_600SemiBold, AtkinsonHyperlegibleNext_700Bold });
   const url = Linking.useLinkingURL();
   useEffect(() => {
     if (phase === "ready" && url?.startsWith("reallyyou://pair?o=")) go({ name: "paste", who: "", uri: url });
   }, [url, phase, go]);
 
-  if (phase === "loading") return <View style={{ flex: 1, justifyContent: "center" }}><ActivityIndicator size="large" color={color.brand} /></View>;
+  // A font that does not load must not stop anyone from answering: the system font takes over.
+  if (phase === "loading" || !(fonts || fontError)) return <View style={{ flex: 1, justifyContent: "center" }}><ActivityIndicator size="large" color={color.brand} /></View>;
   return (
     <View style={{ flex: 1, backgroundColor: color.page }}>
-      {isPreview && <View style={{ backgroundColor: color.ink, padding: 6 }}><P small tone="#FFFFFF">{t("preview")}</P></View>}
+      {isPreview && <View style={{ backgroundColor: color.ink, padding: 6, paddingTop: inset.top + 6 }}><P small tone="#FFFFFF">{t("preview")}</P></View>}
       {phase === "new" ? <WelcomeScreen /> : <Current route={route} />}
       {(notice || (phase === "ready" && !online)) && (
         <View style={{ padding: 12, paddingBottom: inset.bottom + 12 }}>

@@ -1,10 +1,11 @@
 name: formal
 on:
   push:
-    branches: [main, "phase-*"]
+    branches: [main]
     paths: ["spec/formal/**", ".github/workflows/formal.yml"]
   pull_request:
     paths: ["spec/formal/**", ".github/workflows/formal.yml"]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -15,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: pv
         with: { path: ~/proverif-bin, key: proverif-2.05-ubuntu24 }
       - if: steps.pv.outputs.cache-hit != 'true'
@@ -28,7 +29,7 @@ jobs:
           opam install -y proverif.2.05
           mkdir -p ~/proverif-bin && cp "$(which proverif)" ~/proverif-bin/
       - if: steps.pv.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with: { path: ~/proverif-bin, key: proverif-2.05-ubuntu24 }
   prove:
     needs: build
@@ -39,7 +40,7 @@ jobs:
       matrix:
         model: [pairing_qr, pairing_remote, link_secret_leak, neg_remote_no_code, neg_unbound_answer]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
         with: { path: ~/proverif-bin, key: proverif-2.05-ubuntu24, fail-on-cache-miss: true }
       - run: PATH="$HOME/proverif-bin:$PATH" spec/formal/run.sh ${{ matrix.model }}

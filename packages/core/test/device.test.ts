@@ -234,7 +234,7 @@ describe("new phone", () => {
     await B.device.answer(c.hash, "yes");
     await A.device.poll();
     const { file, phrase } = A.device.exportBackup();
-    expect(file).not.toContain("Bob");
+    expect(file).not.toMatch(/Bob\\?"/); // with the quote: random base64 can spell "Bob"
     const N = await makeDevice(relay, clock);
     await expect(N.device.restoreBackup(file, newRecoveryPhrase())).rejects.toMatchObject({ code: "decrypt_failed" });
     await expect(N.device.restoreBackup("{}", "x")).rejects.toMatchObject({ code: "bad_version" });
@@ -267,6 +267,32 @@ describe("new phone", () => {
 });
 
 describe("housekeeping", () => {
+  it("deletes its mailbox when it is retired, and does not mind a relay that is down", async () => {
+    await pair(A.device, B.device);
+    const gone: unknown[] = [];
+    relay.deleteMailbox = async (b) => { gone.push(b); };
+    await A.device.retire();
+    expect(gone).toHaveLength(1);
+    relay.deleteMailbox = async () => { throw new Error("down"); };
+    await B.device.retire();
+    await expect(B.device.poll()).rejects.toMatchObject({ code: "not_found" });
+  });
+  it("writes nothing after it is closed, even with a request in flight", async () => {
+    const { la } = await pair(A.device, B.device);
+    await B.device.check(la.id, RENT);
+    const fetch = relay.fetch.bind(relay);
+    let release = (): void => undefined;
+    relay.fetch = async (b) => { const r = await fetch(b); await new Promise<void>((done) => { release = done; }); return r; };
+    const pending = A.device.poll();
+    await new Promise((r) => setTimeout(r, 5));
+    await A.device.close();
+    await A.store.save("erased");
+    release();
+    expect(await pending).toBe(0);
+    expect(await A.store.load()).toBe("erased");
+    await expect(A.device.poll()).rejects.toMatchObject({ code: "not_found" });
+    await expect(A.device.renameLink(la.id, "x")).rejects.toMatchObject({ code: "not_found" });
+  });
   it("renames, removes, and changes relay only without contacts", async () => {
     await A.device.useRelay("https://other.test");
     const { la } = await pair(A.device, B.device);

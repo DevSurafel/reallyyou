@@ -4,7 +4,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import { AppState } from "react-native";
 import { type Key, t } from "./i18n";
 import { useNav } from "./nav";
-import { type AppSigner, deleteKey, isDeviceSecure, openSigner } from "./platform/keys";
+import { type AppSigner, deleteKey, isDeviceSecure, openSigner, replaceSigner } from "./platform/keys";
 import { enablePush, type PushState } from "./platform/push";
 import { mark } from "./timing";
 import { getSetting, setSetting, vault, wipe } from "./platform/vault";
@@ -15,7 +15,7 @@ interface Session {
   version: number;
   device: Device; signer: AppSigner; online: boolean; push: PushState | null; simple: boolean; notice: string | null;
   setUp: () => Promise<Device>; setSimple: (v: boolean) => void; setNotice: (n: string | null) => void;
-  turnOnPush: () => Promise<void>; setRelay: (url: string) => Promise<void>; erase: () => Promise<void>; nameOf: (linkId: string) => string;
+  turnOnPush: () => Promise<void>; setRelay: (url: string) => Promise<void>; erase: () => Promise<void>; setBiometricOnly: (on: boolean) => Promise<void>; nameOf: (linkId: string) => string;
 }
 const Ctx = createContext<Session | null>(null);
 const DEFAULT_RELAY = String(Constants.expoConfig?.extra?.relayUrl ?? "");
@@ -25,7 +25,7 @@ export function explain(e: unknown): string {
   if (Constants.expoConfig?.extra?.timing) console.log("[error]", String(e));
   const code = e instanceof ReallyYouError ? e.code : (e as { code?: string } | null)?.code;
   const map: Record<string, Key> = {
-    relay: "error.relay", rate_limited: "error.relay", expired: "error.expired", CANCELLED: "error.cancelled", KEY_INVALIDATED: "error.keyGone", KEY_MISSING: "error.keyGone", bad_message: "error.badCode", bad_encoding: "error.badCode", bad_key: "error.self",
+    relay: "error.relay", rate_limited: "error.relay", expired: "error.expired", CANCELLED: "error.cancelled", KEY_INVALIDATED: "error.keyGone", KEY_MISSING: "error.keyGone", SIGN: "error.sign", bad_message: "error.badCode", bad_encoding: "error.badCode", bad_key: "error.self",
   };
   return t(map[code ?? ""] ?? "error.generic");
 }
@@ -82,6 +82,7 @@ export function SessionProvider({ children, relay }: { children: ReactNode; rela
   // While the app is on screen it keeps one long request open, so checks arrive at once even without push.
   useEffect(() => {
     if (phase !== "ready") return;
+    const d = device.current!;
     let stop = false, running = false;
     const loop = async () => {
       if (running) return;
@@ -89,11 +90,12 @@ export function SessionProvider({ children, relay }: { children: ReactNode; rela
       let pause = 1000;
       while (!stop && AppState.currentState !== "background") {
         try {
-          await device.current!.poll(20);
+          await d.poll(20);
           setOnline(true);
           pause = 1000;
           await new Promise((r) => setTimeout(r, 50));
         } catch {
+          if (stop) break;
           setOnline(false);
           await new Promise((r) => setTimeout(r, pause));
           pause = Math.min(pause * 2, 15_000);
@@ -135,10 +137,26 @@ export function SessionProvider({ children, relay }: { children: ReactNode; rela
       await setSetting("relay", url);
     },
     erase: async () => {
+      const old = device.current;
       setPhase("new");
       device.current = null;
+      await old?.close(); // otherwise a request in flight could write the contacts back
       await deleteKey();
       await wipe();
+      void old?.retire(); // last, because it may have to wait for the network
+    },
+    setBiometricOnly: async (on) => {
+      await device.current!.close();
+      setPhase("loading");
+      try {
+        // Opening the old contacts with a new key marks them all unverified and tells them.
+        await open(await replaceSigner(on ? "biometric" : "any"));
+      } catch (e) {
+        const s = await openSigner(false);
+        if (s) await open(s);
+        else setPhase("new");
+        throw e;
+      }
     },
     version,
   }), [phase, online, push, simple, notice, nameOf, turnOnPush, open, version]);

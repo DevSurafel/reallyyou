@@ -1,9 +1,11 @@
 name: ios
-# macOS minutes are expensive on private repositories, so this runs only when native iOS code or the config changes.
+# Slow, so it runs only when native iOS code, the dependencies or the config change.
 on:
   push:
-    branches: [main, "phase-*"]
-    paths: ["app/modules/**/ios/**", "app/app.config.ts", "app/plugins/**", ".github/workflows/ios.yml"]
+    branches: [main]
+    paths: ["app/modules/**/ios/**", "app/app.config.ts", "app/plugins/**", "app/package.json", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["app/modules/**/ios/**", "app/app.config.ts", "app/plugins/**", "app/package.json", ".github/workflows/ios.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,8 +17,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci && npm run build -w @reallyyou/core
       - run: cd app && npx expo prebuild --platform ios --no-install && cd ios && pod install

@@ -5,6 +5,8 @@ import type { AppSigner } from "./keys";
 const KEY = "reallyyou.preview.key";
 export const isPreview = true;
 export const isDeviceSecure = (): boolean => true;
+export const canLockToBiometrics = (): boolean => false;
+export const replaceSigner = async (): Promise<AppSigner> => { throw new Error("not available in the preview"); };
 
 export async function openSigner(create: boolean): Promise<AppSigner | null> {
   let secret = read();
@@ -16,7 +18,7 @@ export async function openSigner(create: boolean): Promise<AppSigner | null> {
   }
   if (!secret) return null;
   const s = new SoftwareSigner("p256", unb64u(secret));
-  return { reason: "", level: "software", publicKey: s.publicKey, sign: (m) => s.sign(m) };
+  return { reason: "", level: "software", lock: "any", publicKey: s.publicKey, sign: (m) => s.sign(m) };
 }
 function read(): string | null {
   try {

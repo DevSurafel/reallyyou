@@ -6,7 +6,7 @@ import QRCode from "react-native-qrcode-svg";
 import { t } from "../i18n";
 import { type Route, useNav } from "../nav";
 import { explain, useSession } from "../session";
-import { Button, color, Field, H, Notice, P, Screen } from "../ui";
+import { Button, color, Field, font, H, Notice, P, Screen } from "../ui";
 
 export function PairScreen({ initial = "", replaces }: { initial?: string; replaces?: string }) {
   const nav = useNav();
@@ -140,7 +140,7 @@ export function CodeScreen({ id }: { id: string }) {
       {l.replacesKey && <Notice tone="no">{t("code.changed", { name: l.name })}</Notice>}
       {l.trust === "remote" && <Notice>{t("code.remote", { name: l.name })}</Notice>}
       <Text accessibilityLabel={l.safetyCode.split("").join(" ")} selectable testID="safety-code"
-        style={{ fontSize: 46, fontWeight: "700", textAlign: "center", paddingVertical: 20, color: color.ink, fontVariant: ["tabular-nums"] }}>
+        style={{ fontSize: 46, fontFamily: font.bold, textAlign: "center", paddingVertical: 20, color: color.ink, fontVariant: ["tabular-nums"] }}>
         {l.safetyCode}
       </Text>
       <P bold>{t("code.body")}</P>

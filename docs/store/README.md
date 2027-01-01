@@ -1,6 +1,6 @@
 # Store listing drafts
 
-Not submitted. **Before submitting:** settle the app ID, set the production relay, publish a privacy policy at a public address, and make screenshots on real devices.
+Not submitted. **Before submitting:** settle the app ID, set the production relay, publish a [privacy policy](../PRIVACY.md) for the relay you run at a public address, and make screenshots on real devices.
 
 ## Shared text
 

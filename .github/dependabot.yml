@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { npm: { patterns: ["*"] } }
+    ignore: # these move together with the Expo SDK: use "npx expo install --fix"
+      - { dependency-name: "expo*" }
+      - { dependency-name: "@expo*" }
+      - { dependency-name: "react*" }
+      - { dependency-name: "@react-native*" }
+      - { dependency-name: "jest*" }
+  - package-ecosystem: pip
+    directories: ["/python", "/relay", "/org"]
+    schedule: { interval: monthly }
+    groups: { python: { patterns: ["*"] } }

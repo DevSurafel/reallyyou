@@ -29,6 +29,9 @@ export class ReallyYouVerify extends (globalThis.HTMLElement ?? (class {} as typ
   private state: Status = "idle";
   private checkId = "";
   private timer = 0;
+  /** Goes up with every check and reset, so that a late reply about an older one is ignored. */
+  private round = 0;
+  static observedAttributes = ["start"];
 
   connectedCallback(): void {
     if (!this.shadowRoot) this.attachShadow({ mode: "open" });
@@ -36,6 +39,17 @@ export class ReallyYouVerify extends (globalThis.HTMLElement ?? (class {} as typ
   }
   disconnectedCallback(): void {
     clearTimeout(this.timer);
+  }
+  attributeChangedCallback(_: string, before: string | null): void {
+    if (before !== null) this.reset();
+  }
+  /** Call this whenever the details on your page change: an old green tick must not stand beside new details. */
+  reset(): void {
+    clearTimeout(this.timer);
+    this.round++;
+    this.checkId = "";
+    this.state = "idle";
+    if (this.shadowRoot) this.draw();
   }
   private get url(): string {
     return (this.getAttribute("start") ?? "").replace(/\/$/, "");
@@ -49,27 +63,31 @@ export class ReallyYouVerify extends (globalThis.HTMLElement ?? (class {} as typ
     }
   }
   private async call(method: "GET" | "POST", url: string): Promise<void> {
+    const round = this.round;
     const r = await fetch(url, { method, headers: { "content-type": "application/json" }, ...(method === "POST" ? { body: "{}" } : {}) });
     if (!r.ok) throw new Error(String(r.status));
     const v = (await r.json()) as { id: string; status: string };
+    if (round !== this.round) return;
     this.checkId = v.id;
     // An unknown status must never look like a confirmation.
     this.set(v.status in TEXT && v.status !== "idle" ? (v.status as Status) : "send_failed");
   }
   private async begin(): Promise<void> {
+    const round = ++this.round;
     this.set("starting");
     try {
       await this.call("POST", this.url);
-      this.watch();
+      if (round === this.round) this.watch();
     } catch {
-      this.set("send_failed");
+      if (round === this.round) this.set("send_failed");
     }
   }
   private watch(): void {
     if (this.state !== "waiting") return;
+    const round = this.round;
     this.timer = window.setTimeout(async () => {
       await this.call("GET", `${this.url}/${encodeURIComponent(this.checkId)}`).catch(() => undefined); // keep waiting through a network drop
-      this.watch();
+      if (round === this.round) this.watch();
     }, 1500);
   }
   private draw(): void {

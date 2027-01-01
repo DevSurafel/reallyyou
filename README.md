@@ -6,11 +6,11 @@ Someone calls. It sounds like your son, or your CEO, and they need money now. Re
 
 It is an open protocol, with apps for families, a self-hosted bot for small teams, and an SDK for developers.
 
-> **Status: 0.1, not audited, not in any app store.** The protocol, libraries, relay, app, bots and SDK work and are tested. Push delivery, real iPhones and real Slack and Telegram workspaces have not been tested yet. See [Limitations](#limitations).
+> **Status: 0.1, not audited, not in any app store.** The protocol, libraries, relay, app, bots and SDK work and are tested. Not tested yet: push delivery, Face ID and the Secure Enclave on a physical iPhone, a physical Android phone, and real Slack and Telegram workspaces. See [Limitations](#limitations).
 
-| Start a check | Confirmed | On the other phone |
-|---|---|---|
-| ![Form with amount and payee](docs/screenshots/form.png) | ![Green result](docs/screenshots/confirmed.png) | ![Question with No and Yes side by side](docs/screenshots/incoming.png) |
+| Start a check | On the other phone | They said yes | They said no |
+|---|---|---|---|
+| ![Form with amount and payee](docs/screenshots/form.png) | ![Question with No and Yes side by side](docs/screenshots/incoming.png) | ![Green result with a tick](docs/screenshots/confirmed.png) | ![Red result with a cross](docs/screenshots/denied.png) |
 
 *Android emulator, release build.*
 
@@ -51,12 +51,23 @@ The two phones pair once, by QR code in person or by a link plus a safety code. 
 
 ## Try it
 
+You need Node.js 22 and either Docker or Python 3.11+.
+
 ```sh
 git clone https://github.com/DevSurafel/reallyyou && cd reallyyou
 npm ci && npm run build
 (cd relay && docker compose up -d)
 npm start -w @reallyyou/demo      # http://127.0.0.1:8200: a marketplace and a simulated phone
 ```
+
+Without Docker, or when port 8080 is taken, run the relay with Python in one terminal and point the demo at it in another:
+
+```sh
+pip install ./relay && uvicorn --factory relay.app:create_app --port 8090
+RELAY_URL=http://127.0.0.1:8090 npm start -w @reallyyou/demo
+```
+
+To see the app itself, [open it in Expo Go](app/README.md). That is a preview with a software key, not for real use.
 
 | Part | For | |
 |---|---|---|
@@ -76,15 +87,15 @@ npm start -w @reallyyou/demo      # http://127.0.0.1:8200: a marketplace and a s
 
 ## Privacy
 
-No analytics. No crash reports. No contacts or phone numbers uploaded. The relay stores fixed-size encrypted blobs for at most 24 hours. It does see IP addresses, push tokens and timing. Apple and Google see that a push was sent, with the same text every time.
+[In full](docs/PRIVACY.md). No analytics. No crash reports. No contacts or phone numbers uploaded. The relay stores fixed-size encrypted blobs for at most 24 hours. It does see IP addresses, push tokens and timing. Apple and Google see that a push was sent, with the same text every time.
 
 ## Limitations
 
 - **Both people need the app**, or any app that implements the protocol, and must have paired before the call.
 - **It cannot prove that someone was free or well informed.** A deceived or threatened person can still press yes.
-- **Someone who knows your phone's PIN can answer as you.**
+- **Someone who knows your phone's PIN can answer as you**, unless you turn on *Face or fingerprint only*.
 - **Without push set up, a check arrives only while the app is open.** The maintainer still has to create the Apple and Firebase accounts.
-- **iOS:** the app compiles in CI but has not run on a real iPhone. iOS does not let apps see calls.
+- **iOS:** the real build compiles in CI but has not run on an iPhone. The Expo Go preview, with a software key, has. iOS does not let apps see calls.
 - **Android:** apps get a caller's number but not the name, so the planned "Bob is calling from a new number" hint was [not possible](docs/DECISIONS.md#app).
 - **Languages:** English only. Amharic and Afaan Oromo need native translators.
 - No outside audit and no [usability study](eval/usability-protocol.md) yet. [Measured speed](eval/performance.md) covers machines, not people.

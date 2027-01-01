@@ -13,10 +13,12 @@ async function refresh() {
   $("verify").hidden = contact !== "linked";
 }
 $("invite").onclick = async () => {
-  const { uri, qr } = await post("/api/contact/invite");
+  const { ok, uri, qr, error } = await post("/api/contact/invite").catch(() => ({ ok: false }));
+  $("invitemsg").textContent = ok ? "" : (error ?? "The demo server is not answering. Is it still running?");
+  $("invited").hidden = !ok;
+  if (!ok) return;
   $("qr").innerHTML = qr; // SVG made by our own server from our own link
   $("phone").href = `/phone#${encodeURIComponent(uri)}`;
-  $("invited").hidden = false;
 };
 $("confirm").onclick = async () => {
   const { ok } = await fetch("/api/contact/confirm", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: $("code").value }) }).then((r) => r.json());
@@ -24,12 +26,20 @@ $("confirm").onclick = async () => {
   await refresh();
 };
 let verification = "";
+const widget = document.querySelector("reallyyou-verify");
 document.addEventListener("reallyyou-result", (e) => {
   verification = e.detail.id;
   $("pay").disabled = e.detail.status !== "confirmed"; // convenience only: the server decides
 });
-$("tamper").onclick = async () => { await post("/api/orders/7/tamper"); await refresh(); };
-$("pay").onclick = async () => {
+$("tamper").onclick = async () => {
+  await post("/api/orders/7/tamper");
+  widget.reset(); // the yes was for the old details
+  $("pay").disabled = true;
+  $("force").hidden = !verification;
+  $("result").hidden = true;
+  await refresh();
+};
+$("pay").onclick = $("force").onclick = async () => {
   const r = await post("/api/orders/7/pay", { verification });
   $("result").hidden = false;
   $("result").className = `msg ${r.ok ? "yes" : "no"}`;

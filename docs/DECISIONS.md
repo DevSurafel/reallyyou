@@ -35,6 +35,10 @@ One line each: the decision, why, and how to change it. Links are the documentat
 |---|---|---|
 | Own small native module for the identity key | The npm libraries found were beta, RSA-only or little used. The module only calls platform keystore APIs | `app/modules/reallyyou-keys` |
 | A screen lock is required | Without one the key could not be protected | `isDeviceSecure` check |
+| *Face or fingerprint only* is a choice, off by default | It stops a thief who knows the PIN, but worn fingerprints or a broken sensor would lock out an older person. Uses [`biometryCurrentSet`](https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset) and [`setInvalidatedByBiometricEnrollment`](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setInvalidatedByBiometricEnrollment(boolean)) | `createKey` in `reallyyou-keys` |
+| Switching that choice makes a new key | A key's lock cannot be changed after it is made. Contacts see a key change, as with any new key | None |
+| The font is Atkinson Hyperlegible Next | Made for people with low vision. Account numbers need an I, l and 1 that differ | `font` in `ui.tsx` |
+| Results are marked with drawn icons, not emoji | Emoji look different on every phone, and some lack contrast on colour | `Icon` in `ui.tsx` |
 | **Call screening skipped** | [CallScreeningService](https://developer.android.com/reference/android/telecom/CallScreeningService) gives an app the number but not the caller's name, so "Bob's name from another number" cannot be detected | Revisit if Android adds it |
 | No call inspection on iOS | Not offered to apps | None |
 | Push permission is asked after the first person is added | The reason is obvious then | `session.tsx` |
@@ -54,6 +58,7 @@ One line each: the decision, why, and how to change it. Links are the documentat
 | A policy with payment rules must say what happens to other currencies | Otherwise a payment in another currency would skip every check | `other_currencies` |
 | Slack over HTTP with signed requests | [Slash commands](https://docs.slack.dev/interactivity/implementing-slash-commands), [manifest](https://docs.slack.dev/reference/app-manifest), [signatures](https://docs.slack.dev/authentication/verifying-requests-from-slack) | `slack.py` |
 | Telegram by long polling with an allow list | No public address needed; anyone can write to a bot. [Bot API](https://core.telegram.org/bots/api), [bots cannot write first](https://core.telegram.org/bots) | `telegram.py` |
+| The button forgets its answer when the details change | A green tick must not stand beside a new payee. The server refuses in any case | `reset()` in the widget |
 | The SDK is a server package plus a button | A browser result can be faked, so the server checks and consumes each confirmation once | `packages/server` |
 
 ## Project
@@ -61,5 +66,6 @@ One line each: the decision, why, and how to change it. Links are the documentat
 | Decision | Why | To change it |
 |---|---|---|
 | Spec CC BY 4.0; core, server SDK and widget Apache-2.0; app, relay, org and demo AGPL-3.0 | Banks can adopt the libraries; hosted versions stay open | `LICENSES.md` |
-| All phases on one branch (`phase-1`), merged by pull request when CI is green | One person's review; the commits separate the phases | None |
-| iOS builds run only when native iOS code or the config changes | macOS minutes cost more on private repositories | `ios.yml` |
+| Changes reach `main` by pull request when CI is green | The commits tell the story | None |
+| iOS and Android builds run only when something in them changes | They take 15 to 40 minutes | `ios.yml`, `android.yml` |
+| Third-party actions are pinned to a commit | A moved tag could run other code in our builds | Dependabot proposes updates |

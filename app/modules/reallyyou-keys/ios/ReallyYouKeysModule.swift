@@ -2,7 +2,12 @@ import ExpoModulesCore
 import LocalAuthentication
 import Security
 
-private let tag = Data("reallyyou.identity.v1".utf8)
+/// Two tags, so that the kind of lock is known from the key itself and never from a setting that could disagree with it.
+private enum Lock: String, CaseIterable {
+  case biometric = "reallyyou.identity.v1.biometric" // Face ID or Touch ID as enrolled now. No passcode
+  case any = "reallyyou.identity.v1" // Face ID, Touch ID or the passcode
+  var tag: Data { Data(rawValue.utf8) }
+}
 
 internal final class KeyException: GenericException<(String, String)> {
   override var code: String { param.0 }
@@ -17,25 +22,30 @@ public class ReallyYouKeysModule: Module {
       LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
     }
 
-    AsyncFunction("getKey") { () -> [String: String]? in
-      guard let key = self.find(LAContext()) else { return nil }
-      return try self.describe(key)
+    Function("canUseBiometrics") { () -> Bool in
+      LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
     }
 
-    AsyncFunction("createKey") { () -> [String: String] in
-      SecItemDelete(self.query() as CFDictionary)
-      return try self.describe(try self.generate())
+    AsyncFunction("getKey") { () -> [String: String]? in
+      guard let (key, lock) = self.find(LAContext()) else { return nil }
+      return try self.describe(key, lock)
+    }
+
+    AsyncFunction("createKey") { (biometricOnly: Bool) -> [String: String] in
+      self.deleteAll()
+      let lock: Lock = biometricOnly ? .biometric : .any
+      return try self.describe(try self.generate(lock), lock)
     }
 
     AsyncFunction("deleteKey") { () in
-      SecItemDelete(self.query() as CFDictionary)
+      self.deleteAll()
     }
 
     // Runs off the main thread: the call blocks while the system prompt is open.
     AsyncFunction("sign") { (message: String, title: String) -> String in
       let context = LAContext()
       context.localizedReason = title
-      guard let key = self.find(context) else { throw KeyException(("KEY_MISSING", "there is no identity key")) }
+      guard let (key, _) = self.find(context) else { throw KeyException(("KEY_MISSING", "there is no identity key")) }
       var error: Unmanaged<CFError>?
       guard let signature = SecKeyCreateSignature(key, .ecdsaSignatureMessageX962SHA256, Data(message.utf8) as CFData, &error) else {
         let e = error?.takeRetainedValue()
@@ -46,29 +56,35 @@ public class ReallyYouKeysModule: Module {
     }
   }
 
-  private func query() -> [CFString: Any] {
-    [kSecClass: kSecClassKey, kSecAttrApplicationTag: tag, kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom]
+  private func query(_ lock: Lock) -> [CFString: Any] {
+    [kSecClass: kSecClassKey, kSecAttrApplicationTag: lock.tag, kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom]
   }
 
-  private func find(_ context: LAContext) -> SecKey? {
-    var q = query()
-    q[kSecReturnRef] = true
-    q[kSecUseAuthenticationContext] = context
-    var item: CFTypeRef?
-    guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess, let item else { return nil }
-    return (item as! SecKey)
+  private func deleteAll() {
+    Lock.allCases.forEach { SecItemDelete(query($0) as CFDictionary) }
   }
 
-  private func generate() throws -> SecKey {
+  private func find(_ context: LAContext) -> (SecKey, Lock)? {
+    for lock in Lock.allCases {
+      var q = query(lock)
+      q[kSecReturnRef] = true
+      q[kSecUseAuthenticationContext] = context
+      var item: CFTypeRef?
+      if SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess, let item { return (item as! SecKey, lock) }
+    }
+    return nil
+  }
+
+  private func generate(_ lock: Lock) throws -> SecKey {
     var error: Unmanaged<CFError>?
     guard let access = SecAccessControlCreateWithFlags(
-      nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly, [.privateKeyUsage, .userPresence], &error
+      nil, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly, [.privateKeyUsage, lock == .biometric ? .biometryCurrentSet : .userPresence], &error
     ) else { throw KeyException(("KEY_CREATE", error?.takeRetainedValue().localizedDescription ?? "access control")) }
     let attributes: [CFString: Any] = [
       kSecAttrKeyType: kSecAttrKeyTypeECSECPrimeRandom,
       kSecAttrKeySizeInBits: 256,
       kSecAttrTokenID: kSecAttrTokenIDSecureEnclave,
-      kSecPrivateKeyAttrs: [kSecAttrIsPermanent: true, kSecAttrApplicationTag: tag, kSecAttrAccessControl: access] as [CFString: Any],
+      kSecPrivateKeyAttrs: [kSecAttrIsPermanent: true, kSecAttrApplicationTag: lock.tag, kSecAttrAccessControl: access] as [CFString: Any],
     ]
     guard let key = SecKeyCreateRandomKey(attributes as CFDictionary, &error) else {
       throw KeyException(("KEY_CREATE", error?.takeRetainedValue().localizedDescription ?? "could not create the key"))
@@ -76,11 +92,11 @@ public class ReallyYouKeysModule: Module {
     return key
   }
 
-  private func describe(_ key: SecKey) throws -> [String: String] {
+  private func describe(_ key: SecKey, _ lock: Lock) throws -> [String: String] {
     guard let pub = SecKeyCopyPublicKey(key), let data = SecKeyCopyExternalRepresentation(pub, nil) as Data? else {
       throw KeyException(("KEY_READ", "could not read the public key"))
     }
-    return ["publicKey": b64(data), "level": "secure_enclave"]
+    return ["publicKey": b64(data), "level": "secure_enclave", "lock": lock == .biometric ? "biometric" : "any"]
   }
 
   private func b64(_ d: Data) -> String {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Text } from "react-native";
 import { t } from "../i18n";
 import { useSession, useTick } from "../session";
-import { Button, color, Field, H, Notice, P, Screen } from "../ui";
+import { Button, color, Field, font, H, Notice, P, Screen } from "../ui";
 
 export function WordsScreen({ id }: { id: string }) {
   const { device, nameOf } = useSession();
@@ -26,7 +26,7 @@ export function WordsScreen({ id }: { id: string }) {
       <Notice>{t("words.mineBody", { name })}</Notice>
       {mine ? (
         <>
-          <Text testID="my-words" style={{ fontSize: 32, lineHeight: 44, fontWeight: "700", color: color.ink }}>{mine.words.join("\n")}</Text>
+          <Text testID="my-words" style={{ fontSize: 32, lineHeight: 44, fontFamily: font.bold, color: color.ink }}>{mine.words.join("\n")}</Text>
           <P small>{t("words.changes", { seconds: mine.secondsLeft })}</P>
         </>
       ) : <Button kind="plain" label={t("words.reveal")} onPress={() => setReveal(true)} testID="reveal" />}

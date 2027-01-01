@@ -1,0 +1,23 @@
+name: Something does not work
+description: For anything that is not a security problem
+body:
+  - type: markdown
+    attributes:
+      value: "**Never paste** pairing links, offline words, backup words or receipts with real names. If you found a way to get a false green tick, report it privately instead: see SECURITY.md."
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: "Steps to see it again" }
+    validations: { required: true }
+  - type: dropdown
+    id: part
+    attributes:
+      label: "Which part?"
+      options: [App, Relay, Slack or Telegram bot, SDK or widget, Demo, TypeScript library, Python library, Specification]
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: "Version or commit, and device or system", placeholder: "0.1.0, Pixel 8, Android 16" }

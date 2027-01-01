@@ -4,7 +4,7 @@ import { type Key, t } from "../i18n";
 import { useNav } from "../nav";
 import { pickText } from "../platform/files";
 import { explain, useSession } from "../session";
-import { Button, Field, Notice, P, Screen } from "../ui";
+import { Button, Field, Item, List, Notice, P, Screen } from "../ui";
 
 export function WelcomeScreen() {
   const { setUp } = useSession();
@@ -66,14 +66,14 @@ export function HomeScreen() {
       <Button huge label={t("home.checkMe")} hint={t("home.checkMeHint")} onPress={() => nav.go({ name: "incoming" })} testID="check-me" />
       {links.length === 0 && <P>{t("home.empty")}</P>}
       {simple && links.length > 0 ? (
-        <Button kind="plain" label={t("home.settings")} onPress={() => nav.go({ name: "settings" })} testID="settings" />
+        <List><Item label={t("home.settings")} onPress={() => nav.go({ name: "settings" })} testID="settings" /></List>
       ) : (
-        <>
-          <Button kind="plain" label={t("home.add")} onPress={() => nav.go({ name: "pair" })} testID="add" />
-          {links.length > 0 && <Button kind="plain" label={t("home.contacts")} onPress={() => nav.go({ name: "contacts" })} testID="contacts" />}
-          {device.receipts.length > 0 && <Button kind="plain" label={t("home.receipts")} onPress={() => nav.go({ name: "receipts" })} testID="receipts" />}
-          <Button kind="plain" label={t("home.settings")} onPress={() => nav.go({ name: "settings" })} testID="settings" />
-        </>
+        <List>
+          <Item label={t("home.add")} onPress={() => nav.go({ name: "pair" })} testID="add" />
+          {links.length > 0 && <Item label={t("home.contacts")} onPress={() => nav.go({ name: "contacts" })} testID="contacts" />}
+          {device.receipts.length > 0 && <Item label={t("home.receipts")} onPress={() => nav.go({ name: "receipts" })} testID="receipts" />}
+          <Item label={t("home.settings")} onPress={() => nav.go({ name: "settings" })} testID="settings" />
+        </List>
       )}
     </Screen>
   );
@@ -86,10 +86,10 @@ export function ContactsScreen() {
   const nav = useNav();
   return (
     <Screen title={t("home.contacts")}>
-      {device.links.map((l) => (
-        <Button key={l.id} kind="plain" label={l.name} hint={trustLabel(l)}
+      <List>{device.links.map((l) => (
+        <Item key={l.id} label={l.name} hint={trustLabel(l)}
           onPress={() => nav.go(l.status === "confirm_code" ? { name: "code", id: l.id } : { name: "contact", id: l.id })} />
-      ))}
+      ))}</List>
       <Button label={t("home.add")} onPress={() => nav.go({ name: "pair" })} />
     </Screen>
   );

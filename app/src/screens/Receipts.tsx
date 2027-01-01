@@ -5,7 +5,7 @@ import { useNav } from "../nav";
 import { sharePdf, shareText } from "../platform/files";
 import { receiptHtml, receiptRows } from "../receiptHtml";
 import { useSession } from "../session";
-import { Button, P, Rows, Screen } from "../ui";
+import { Button, Item, List, P, Rows, Screen } from "../ui";
 
 export function ReceiptsScreen() {
   const { device } = useSession();
@@ -13,13 +13,13 @@ export function ReceiptsScreen() {
   return (
     <Screen title={t("receipts.title")}>
       {device.receipts.length === 0 && <P>{t("receipts.empty")}</P>}
-      {device.receipts.map((r) => {
+      <List>{device.receipts.map((r) => {
         const hash = requestHash(r.request);
         return (
-          <Button key={hash} kind="plain" label={t(r.answer.answer === "yes" ? "receipt.yes" : "receipt.no")}
+          <Item key={hash} label={t(r.answer.answer === "yes" ? "receipt.yes" : "receipt.no")}
             hint={`${rows(r.request).slice(0, 2).map(([, v]) => v).join(", ")}. ${new Date(r.received_at * 1000).toLocaleString()}`} onPress={() => nav.go({ name: "receipt", hash })} />
         );
-      })}
+      })}</List>
     </Screen>
   );
 }

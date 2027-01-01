@@ -1,5 +1,5 @@
 import type { Device, PushPlatform } from "@reallyyou/core";
-import Constants from "expo-constants";
+import Constants, { ExecutionEnvironment } from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
@@ -12,6 +12,8 @@ export type PushState = "on" | "denied" | "unavailable";
 
 /** "unavailable" means this build has no Firebase or APNs setup. Checks then arrive only while the app is open. */
 export async function enablePush(device: Device, channelName: string): Promise<PushState> {
+  // Expo Go's push token belongs to Expo Go, so our relay could not use it.
+  if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient) return "unavailable";
   try {
     if (Platform.OS === "android") {
       await Notifications.setNotificationChannelAsync("checks", {
