@@ -28,7 +28,7 @@ for _ in range(5):
     t.start()
     time.sleep(0.3)
     start = time.perf_counter()
-    h = a.check(link, "money_transfer", {"amount": "25000", "currency": "ETB", "payee": "account ending 4471"}, "phone_call")
+    h = a.check(link, "money_transfer", {"amount": "2500", "currency": "USD", "payee": "account ending 4471"}, "phone_call")
     a.poll(20)
     times.append((time.perf_counter() - start) * 1000)
     t.join()

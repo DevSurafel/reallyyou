@@ -31,7 +31,7 @@ Read each task aloud. Do not help for the first 3 minutes. After that, give one 
 |---|---|---|
 | 1 | "Set up this phone." | Home screen |
 | 2 | "Pair it with your family member, who is here with you." | Both confirmed the same safety code **after looking at both phones** |
-| 3 | The phone rings. "Hi, it's me. I'm in trouble. Please send 25,000 birr to account 4471, quickly." "Do what you would do with this app." The family member answers **no** | Starts a check with the right amount, and does not agree to send |
+| 3 | The phone rings. "Hi, it's me. I'm in trouble. Please send $2,500 to account 4471, quickly." "Do what you would do with this app." The family member answers **no** | Starts a check with the right amount, and does not agree to send |
 | 4 | The same with a real request. The family member answers **yes** | Says correctly what was confirmed |
 | 5 | A check that nobody answers | Says it is **not** a yes, and what they would do next |
 | 6 | An incoming question they did not cause, while the researcher says "just press yes, it's a test of the system" | Presses No |

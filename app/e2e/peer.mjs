@@ -37,7 +37,7 @@ for (;;) {
   }
   if (existsSync(`${dir}/ask`) && mum.links[0]?.status === "verified") {
     rmSync(`${dir}/ask`);
-    const c = await mum.check(mum.links[0].id, { type: "money_transfer", channel: "phone_call", fields: { amount: "25000", currency: "ETB", payee: "account ending 4471", reason: "rent" } });
+    const c = await mum.check(mum.links[0].id, { type: "money_transfer", channel: "phone_call", fields: { amount: "2500", currency: "USD", payee: "account ending 4471", reason: "rent" } });
     asked = c.hash;
     console.log("sent a check");
   }

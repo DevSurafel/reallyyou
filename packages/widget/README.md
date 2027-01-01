@@ -4,7 +4,7 @@ The "Verify with ReallyYou" button. A custom element with no dependencies. Apach
 
 ```html
 <script type="module" src="/reallyyou-widget.js"></script>
-<reallyyou-verify start="/api/orders/7/verify" contact="Abel"></reallyyou-verify>
+<reallyyou-verify start="/api/orders/7/verify" contact="Sam"></reallyyou-verify>
 ```
 
 Your server provides `POST {start}` and `GET {start}/{id}`, both returning `{ id, status, expiresAt }`: exactly what `Verifier.start` and `Verifier.get` in [`@reallyyou/server`](../server) return.

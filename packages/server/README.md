@@ -17,7 +17,7 @@ const link = await verifier.invite(accountId);           // show as a QR code
 await verifier.confirmContact(accountId, codeFromTheirPhone);
 
 // 2. Ask. Build the action from your own records, never from the browser
-const action = { type: "money_transfer", fields: { amount: "42000", currency: "ETB", payee: "…0912" } } as const;
+const action = { type: "money_transfer", fields: { amount: "420", currency: "USD", payee: "…0912" } } as const;
 const { id } = await verifier.start(accountId, action);
 
 // 3. Right before you act, with the action as it is now

@@ -1,18 +1,33 @@
-<h1><img src="app/assets/mark.svg" width="44" alt="" align="top"> ReallyYou</h1>
+<p align="center"><img src="docs/images/banner.png" alt="ReallyYou. Don't trust the voice. Confirm the request. One phone asks Mum about sending 2,500 USD. The next shows: Mum confirmed this exact request."></p>
 
-**Don't trust the voice. Confirm the request.**
+<h1 align="center">ReallyYou</h1>
 
-Someone calls. It sounds like your son, or your CEO, and they need money now. ReallyYou asks the real person, on their own phone: *"Are you asking Alice to send 25,000 ETB to account ending 4471, for rent?"* You see a green tick only if they unlock their phone and say yes to **exactly that**.
+<p align="center">
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/ci.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/android.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/android.yml/badge.svg?branch=main" alt="Android emulator test"></a>
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/ios.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/ios.yml/badge.svg?branch=main" alt="iOS build"></a>
+  <a href="https://github.com/DevSurafel/reallyyou/actions/workflows/formal.yml"><img src="https://github.com/DevSurafel/reallyyou/actions/workflows/formal.yml/badge.svg?branch=main" alt="Formal proofs"></a>
+</p>
+
+<p align="center">
+  <a href="#try-it">Try it</a> &nbsp;|&nbsp;
+  <a href="#how-a-check-works">How it works</a> &nbsp;|&nbsp;
+  <a href="spec/reallyyou-protocol.md">Protocol</a> &nbsp;|&nbsp;
+  <a href="docs/THREAT-MODEL.md">Threat model</a> &nbsp;|&nbsp;
+  <a href="#limitations">Limitations</a>
+</p>
+
+Someone calls. It sounds like your son, or your CEO, and they need money now. ReallyYou asks the real person, on their own phone: *"Are you asking Alice to send 2,500 USD to account ending 4471, for rent?"* You see a green tick only if they unlock their phone and say yes to **exactly that**.
 
 It is an open protocol, with apps for families, a self-hosted bot for small teams, and an SDK for developers.
 
 > **Status: 0.1, not audited, not in any app store.** The protocol, libraries, relay, app, bots and SDK work and are tested. Not tested yet: push delivery, Face ID and the Secure Enclave on a physical iPhone, a physical Android phone, and real Slack and Telegram workspaces. See [Limitations](#limitations).
 
-| Start a check | On the other phone | They said yes | They said no |
+| You ask | Their phone asks them | They said yes | They said no |
 |---|---|---|---|
 | ![Form with amount and payee](docs/screenshots/form.png) | ![Question with No and Yes side by side](docs/screenshots/incoming.png) | ![Green result with a tick](docs/screenshots/confirmed.png) | ![Red result with a cross](docs/screenshots/denied.png) |
 
-*Android emulator, release build.*
+*Real screens from the Android emulator.*
 
 ## The problem
 
@@ -36,7 +51,7 @@ sequenceDiagram
     participant A as Alice's phone
     participant R as Relay (sees only encrypted blobs)
     participant B as Bob's own phone
-    S->>A: "Send 25,000 ETB to 4471, quickly"
+    S->>A: "Send 2,500 USD to 4471, quickly"
     Note over A: Alice taps Check someone, Bob,<br/>and enters the amount and account
     A->>R: encrypted request
     R->>B: wake-up push, then the encrypted request
@@ -97,7 +112,7 @@ To see the app itself, [open it in Expo Go](app/README.md). That is a preview wi
 - **Without push set up, a check arrives only while the app is open.** The maintainer still has to create the Apple and Firebase accounts.
 - **iOS:** the real build compiles in CI but has not run on an iPhone. The Expo Go preview, with a software key, has. iOS does not let apps see calls.
 - **Android:** apps get a caller's number but not the name, so the planned "Bob is calling from a new number" hint was [not possible](docs/DECISIONS.md#app).
-- **Languages:** English only. Amharic and Afaan Oromo need native translators.
+- **Languages:** English only so far. [Translations into any language](CONTRIBUTING.md) are welcome, by native speakers.
 - No outside audit and no [usability study](eval/usability-protocol.md) yet. [Measured speed](eval/performance.md) covers machines, not people.
 
 ## Other tools, and how this differs
@@ -129,4 +144,4 @@ Not built yet:
 
 Specification CC BY 4.0, libraries Apache-2.0, apps and relay AGPL-3.0: [details](LICENSES.md).
 
-Made by Surafel Diriba ([GitHub](https://github.com/DevSurafel), [website](https://devsurafel.github.io)), a software engineer in Ethiopia and founder of QEE Technologies.
+Made by Surafel Diriba ([GitHub](https://github.com/DevSurafel), [website](https://devsurafel.github.io)).

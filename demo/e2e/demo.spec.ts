@@ -18,10 +18,10 @@ test("a payment is released only for exactly what the contact approved", async (
   expect((await page.request.post("/api/orders/7/pay", { headers: { "content-type": "text/plain" }, data: "{}" })).status()).toBe(415);
 
   await widget.getByText("Verify with ReallyYou").click();
-  await expect(widget.getByRole("status")).toContainText("Asking Abel");
-  await expect(phone.locator("#rows")).toContainText("Kebede T., account ending 0912");
+  await expect(widget.getByRole("status")).toContainText("Asking Sam");
+  await expect(phone.locator("#rows")).toContainText("Jordan P., account ending 0912");
   await phone.getByText("Yes, I approve").click();
-  await expect(widget.getByRole("status")).toContainText("Abel confirmed this exact request");
+  await expect(widget.getByRole("status")).toContainText("Sam confirmed this exact request");
 
   // The payee changes after the yes: the server must stop the payment.
   await page.getByText("Secretly change the payee").click();
@@ -37,7 +37,7 @@ test("a payment is released only for exactly what the contact approved", async (
   await widget.getByText("Verify with ReallyYou").click();
   await expect(phone.locator("#rows")).toContainText("Mallory");
   await phone.getByText("No, I do NOT approve").click();
-  await expect(widget.getByRole("status")).toContainText("Abel said no");
+  await expect(widget.getByRole("status")).toContainText("Sam said no");
   await expect(pay).toBeDisabled();
 
   // Confirmed and unchanged: it goes through, once.

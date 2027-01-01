@@ -32,13 +32,13 @@ write("pairing", {
 });
 
 const drafts = [
-  { type: "money_transfer", channel: "phone_call", fields: { amount: "25000", currency: "ETB", payee: "account ending 4471", reason: "rent" } },
+  { type: "money_transfer", channel: "phone_call", fields: { amount: "2500", currency: "USD", payee: "account ending 4471", reason: "rent" } },
   { type: "money_transfer", channel: "slack", fields: { amount: "48000.50", currency: "USD", payee: "ACME", reason: "invoice 1182", requested_by: "Dana" }, ttl: 1800 },
   { type: "share_code", channel: "whatsapp", fields: {} },
   { type: "access_change", channel: "email", fields: { target: "payroll admin" } },
   { type: "bank_detail_change", channel: "email", fields: { payee: "ACME", new_details: "IBAN ending 9921" } },
   { type: "presence", channel: "video_call", fields: {} },
-  { type: "other", channel: "other", fields: { detail: "የቤት ኪራይ \"quoted\" \\ é 😀" } },
+  { type: "other", channel: "other", fields: { detail: "家賃 alquiler إيجار \"quoted\" \\ é 😀" } },
 ];
 const requests = [];
 for (const [i, d] of drafts.entries()) {
@@ -81,10 +81,10 @@ const bad = [
   ["received after expiry", { ...receipt, received_at: receipt.request.expires_at }, "expired"],
   ["unknown field in request", mut((x) => { x.request.fields.note = "hi"; }), "bad_message"],
   ["bidirectional override in payee", mut((x) => { x.request.fields.payee = "a\u202eb"; }), "bad_field"],
-  ["amount with comma", mut((x) => { x.request.fields.amount = "25,000"; }), "bad_field"],
+  ["amount with comma", mut((x) => { x.request.fields.amount = "2,500"; }), "bad_field"],
   ["amount in other digits", mut((x) => { x.request.fields.amount = "٢٥"; }), "bad_field"],
   ["zero amount", mut((x) => { x.request.fields.amount = "0.00"; }), "bad_field"],
-  ["trailing newline in currency", mut((x) => { x.request.fields.currency = "ETB\n"; }), "bad_field"],
+  ["trailing newline in currency", mut((x) => { x.request.fields.currency = "USD\n"; }), "bad_field"],
   ["lifetime too long", mut((x) => { x.request.expires_at = x.request.created_at + 3601; }), "bad_field"],
   ["padded base64", mut((x) => { x.request.nonce += "="; }), "bad_field"],
   ["wrong version", mut((x) => { x.v = 2; }), "bad_field"],

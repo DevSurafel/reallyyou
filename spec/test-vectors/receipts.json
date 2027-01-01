@@ -8,8 +8,8 @@
         "t": "request",
         "type": "money_transfer",
         "fields": {
-          "amount": "25000",
-          "currency": "ETB",
+          "amount": "2500",
+          "currency": "USD",
           "payee": "account ending 4471",
           "reason": "rent"
         },
@@ -23,13 +23,13 @@
       "answer": {
         "v": 1,
         "t": "answer",
-        "request_hash": "_8Jr2KP5FyoN1lC_u1KsWPkhVpXYAxCmuoFavxeuvLM",
+        "request_hash": "V38FbGnIF9wDbF5V0nXlFjd6lUoiHAFExhnp6Pug1Lc",
         "answer": "yes",
         "asker": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
         "asked": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
         "answered_at": 1766480130
       },
-      "sig": "_2oRZPeRsoghkVFvW9HoMMfpgbNm220YAZyvFjZ6tCoPRn3ye0IvakYuoG1glz2_hq6FAYWQKZQZIyKLpfrXCw",
+      "sig": "z_AMeaD6LrOEEvCf2yqW6KlYbonu6J85Gv67o12boLiTDkDdkCg_KX9Pr_v3d8wFiThMyuqlM391yn5DWWCUAA",
       "asked_key": {
         "alg": "ed25519",
         "pk": "JUO5L_EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0"
@@ -44,8 +44,8 @@
         "t": "request",
         "type": "money_transfer",
         "fields": {
-          "amount": "25000",
-          "currency": "ETB",
+          "amount": "2500",
+          "currency": "USD",
           "payee": "account ending 4471",
           "reason": "rent"
         },
@@ -59,13 +59,13 @@
       "answer": {
         "v": 1,
         "t": "answer",
-        "request_hash": "dHvU9UFu2ECw48HfFDo0M0D18tFY_Poa6DUWx3cNqos",
+        "request_hash": "5ufz2iGodWr1y6JNaGNgBDPnO_blU5JtfqY9Q-hyGdE",
         "answer": "yes",
         "asker": "yNOh3OhbqBwKNDXddTmBgVLuzHF-iOgn_6yRQK96pQA",
         "asked": "cJ06-c0Otz_PVfrbqQX6uAwYSHfZVyDzpyg2nMkeuv4",
         "answered_at": 1766480130
       },
-      "sig": "1WbubT6_8d1EZOKH4DPMChB66MxiLaq7XOhqIj66XnMQkogGVrkHegoghbXBEzM10BZZn3ayLyQbcEvQIb_M1w",
+      "sig": "G_V_q7je8NKrherIfmKRbyL3EGU0ItkK7YcfPdhJPxAIIfzb2JeQnTeIqjHds_0149tREkmIdlhLZ_uZEtl4Mg",
       "asked_key": {
         "alg": "p256",
         "pk": "AlFcPW6545a5BNP-yn9U_c0MwemXvzddylFa0KbDtANf"
