@@ -7,4 +7,6 @@
 | App, relay, org mode and demo | `app/`, `relay/`, `org/`, `demo/` | [AGPL-3.0-only](LICENSES/AGPL-3.0.txt) |
 | Everything else | | AGPL-3.0-only |
 
+The app includes the font [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) under the SIL Open Font License 1.1.
+
 Copyright 2026 Surafel Diriba.

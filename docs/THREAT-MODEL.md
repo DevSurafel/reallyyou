@@ -19,7 +19,8 @@
 | Someone in the middle of a remote pairing | Pairs with both sides | The safety code and commitment | People who press "same" without comparing, or who compare over a cloned voice |
 | Push fatigue | Sends many requests until Bob gives in | At most 5 per contact in 10 minutes, a question that stays put, full details, "no" as large as "yes", an unlock for each answer | Someone who presses yes without reading |
 | Social pressure ("just press yes") | Talks Bob into approving | The question names the amount and payee and says to press no if pushed | A convinced person can approve. This tool cannot prevent that |
-| Thief with a locked phone | Answers as Bob | The key needs a fingerprint, face or PIN for every signature on Android 11+ and iOS | A thief who knows the PIN can answer. Remove the contact and pair again |
+| Thief with a locked phone | Answers as Bob | The key needs a fingerprint, face or PIN for every signature on Android 11+ and iOS | A thief who knows the PIN can answer, unless *Face or fingerprint only* is on. Tell your contacts to remove you, and pair again later |
+| Thief who watched you type the PIN | Answers as Bob, or adds their own face first | *Face or fingerprint only*, off by default: the PIN does not open the key, and adding a face or fingerprint destroys it | A thief can make a new key with the PIN. Everyone is warned and nothing is confirmed until they pair again. Not yet tried on a physical phone |
 | Stolen link secret | Reads messages, sends fake requests, computes words | Cannot make a confirmation: that needs the identity key | Pair again |
 
 ## Out of scope or only partly covered
@@ -27,6 +28,7 @@
 - **A fully compromised, unlocked phone of the real person.** Malware with control of the screen could change what is shown before the person unlocks the key.
 - **Coercion.** Someone forced to press yes will produce a valid yes. There is no duress code in version 1.
 - **Android 10 and older.** The key opens for 10 seconds after unlocking, not for one signature.
+- **Face or fingerprint only** protects against a PIN, not against force or a look-alike. Some phones have weak face unlock: Android refuses those for this key.
 - **Devices without secure hardware.** Settings shows "Kept in software". The other side is not told: version 1 has no key attestation.
 - **The org bot and the server SDK.** Their keys are files on a server. Whoever controls the server can send requests in its name and can lie to its own users about answers. They still cannot forge a contact's signature, and receipts can be checked elsewhere.
 - **Slack and Telegram.** They see commands and results. An admin account that is taken over can start a pairing, but must also type the code from the approver's phone.
