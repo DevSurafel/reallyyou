@@ -6,7 +6,7 @@ import { NavProvider } from "../src/nav";
 import { SessionProvider } from "../src/session";
 import { fakeRelay, otherPhone } from "../src/testing";
 
-const mockState: { signer: unknown; state: string | null; secure: boolean; cancel: boolean } = { signer: null, state: null, secure: true, cancel: false };
+const mockState: { signer: unknown; state: string | null; secure: boolean; cancel: boolean; noKey: boolean } = { signer: null, state: null, secure: true, cancel: false, noKey: false };
 jest.mock("../src/platform/keys", () => ({
   isPreview: false,
   isDeviceSecure: () => mockState.secure,
@@ -14,12 +14,18 @@ jest.mock("../src/platform/keys", () => ({
   openSigner: async (create: boolean) => {
     if (!mockState.signer && create) {
       const s = jest.requireActual("@reallyyou/core").SoftwareSigner.generate() as SoftwareSigner;
-      mockState.signer = { reason: "", level: "tee", publicKey: s.publicKey, sign: async (m: string) => {
+      mockState.signer = { reason: "", level: "tee", lock: "any", publicKey: s.publicKey, sign: async (m: string) => {
         if (mockState.cancel) throw Object.assign(new Error("cancelled"), { code: "CANCELLED" });
         return s.sign(m);
       } };
     }
     return mockState.signer;
+  },
+  canLockToBiometrics: () => true,
+  replaceSigner: async (lock: string) => {
+    if (mockState.noKey) throw new Error("the keystore refused");
+    const s = jest.requireActual("@reallyyou/core").SoftwareSigner.generate() as SoftwareSigner;
+    return (mockState.signer = { reason: "", level: "tee", lock, publicKey: s.publicKey, sign: async (m: string) => s.sign(m) });
   },
 }));
 jest.mock("../src/platform/vault", () => ({
@@ -57,7 +63,7 @@ async function paired() {
 }
 beforeAll(() => ready());
 beforeEach(async () => {
-  Object.assign(mockState, { signer: null, state: null, secure: true, cancel: false });
+  Object.assign(mockState, { signer: null, state: null, secure: true, cancel: false, noKey: false });
   relay = fakeRelay();
   mum = await otherPhone(relay);
 });
@@ -201,4 +207,41 @@ test("simple mode leaves two big buttons", async () => {
   screen.getByText("Someone is checking me");
   expect(screen.queryByText("People")).toBeNull();
   expect(screen.queryByText("Add a person")).toBeNull();
+});
+
+test("face or fingerprint only: a new key, and everyone is told", async () => {
+  await paired();
+  const before = mockState.signer;
+  await press("Settings");
+  await press("Face or fingerprint only");
+  expect(mockState.signer).toBe(before); // the switch alone changes nothing
+  await press("Use face or fingerprint only");
+  await screen.findByText(/The PIN cannot answer for you/);
+  expect(mockState.signer).toMatchObject({ lock: "biometric" });
+  await mum.poll();
+  expect(mum.links[0]!.status).toBe("key_changed");
+  expect(JSON.parse(mockState.state!).links[0].status).toBe("key_changed");
+});
+
+test("a keystore that refuses a new key leaves the old one in use", async () => {
+  await paired();
+  mockState.noKey = true;
+  await press("Settings");
+  await press("Face or fingerprint only");
+  await press("Use face or fingerprint only");
+  await screen.findByText(/Something went wrong/);
+  await press(/Back/);
+  await press("People");
+  await screen.findByText("Paired in person");
+});
+
+test("erasing removes the contacts for good", async () => {
+  await paired();
+  await press("Settings");
+  await press("Erase everything on this phone");
+  await press("Tap again to erase. This cannot be undone.");
+  await screen.findByText("Is it really them?");
+  await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+  expect(mockState.state).toBeNull();
+  expect(mockState.signer).toBeNull();
 });

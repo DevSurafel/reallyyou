@@ -1,12 +1,13 @@
 import { b64u, p256DerToWire, p256PointToWire, randomBytes, ready, type Signer, SoftwareSigner, unb64u } from "@reallyyou/core";
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import * as SecureStore from "expo-secure-store";
-import NativeKeys, { type KeyLevel, type ReallyYouKeysModule } from "../../modules/reallyyou-keys";
+import NativeKeys, { type KeyInfo, type KeyLevel, type KeyLock, type ReallyYouKeysModule } from "../../modules/reallyyou-keys";
 
 export interface AppSigner extends Signer {
   /** Text on the next system prompt. */
   reason: string;
   readonly level: KeyLevel;
+  readonly lock: KeyLock;
 }
 
 /**
@@ -31,20 +32,28 @@ async function openPreviewSigner(create: boolean): Promise<AppSigner | null> {
   }
   if (!secret) return null;
   const s = new SoftwareSigner("p256", unb64u(secret, 32));
-  return { reason: "", level: "software", publicKey: s.publicKey, sign: (m) => s.sign(m) };
+  return { reason: "", level: "software", lock: "any", publicKey: s.publicKey, sign: (m) => s.sign(m) };
 }
 
-export async function openSigner(create: boolean): Promise<AppSigner | null> {
-  if (isPreview) return openPreviewSigner(create);
-  const Keys = native();
-  const info = (await Keys.getKey()) ?? (create ? await Keys.createKey() : null);
-  if (!info) return null;
+/** Whether a key that the PIN cannot unlock is possible on this phone right now. */
+export const canLockToBiometrics = (): boolean => !isPreview && native().canUseBiometrics();
+
+function wrap(info: KeyInfo): AppSigner {
   const signer: AppSigner = {
-    reason: "ReallyYou",
-    level: info.level,
+    reason: "ReallyYou", level: info.level, lock: info.lock,
     publicKey: { alg: "p256", pk: p256PointToWire(unb64u(info.publicKey)) },
-    sign: async (m) => p256DerToWire(unb64u(await Keys.sign(m, signer.reason))),
+    sign: async (m) => p256DerToWire(unb64u(await native().sign(m, signer.reason))),
   };
   return signer;
+}
+export async function openSigner(create: boolean): Promise<AppSigner | null> {
+  if (isPreview) return openPreviewSigner(create);
+  const info = (await native().getKey()) ?? (create ? await native().createKey(false) : null);
+  return info && wrap(info);
+}
+/** Throws the old key away. Every contact must be paired again. */
+export async function replaceSigner(lock: KeyLock): Promise<AppSigner> {
+  if (isPreview) throw new Error("not available in the preview");
+  return wrap(await native().createKey(lock === "biometric"));
 }
 export const deleteKey = (): Promise<void> => (isPreview ? SecureStore.deleteItemAsync(PREVIEW_KEY) : native().deleteKey());

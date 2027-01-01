@@ -12,6 +12,8 @@
  "error.relay": "",
  "error.expired": "",
  "error.cancelled": "",
+ "error.keyGone": "",
+ "error.sign": "",
  "error.badCode": "",
  "error.self": "",
  "offline": "",
@@ -190,6 +192,14 @@
  "settings.key.tee": "",
  "settings.key.secure_enclave": "",
  "settings.key.software": "",
+ "settings.bio": "",
+ "settings.bioOff": "",
+ "settings.bioOn": "",
+ "settings.bioNone": "",
+ "settings.bioWarn": "",
+ "settings.bioWarnEmpty": "",
+ "settings.bioTurnOn": "",
+ "settings.bioTurnOff": "",
  "settings.family": "",
  "settings.backup": "",
  "settings.relay": "",
@@ -225,6 +235,5 @@
  "notice.link_added": "",
  "notice.key_changed": "",
  "notice.too_many": "",
- "notice.report": "",
- "error.keyGone": ""
+ "notice.report": ""
 }

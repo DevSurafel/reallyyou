@@ -7,7 +7,7 @@ import { type Key, t } from "../i18n";
 import { useNav } from "../nav";
 import { explain, useSession, useTick } from "../session";
 import { mark } from "../timing";
-import { Button, color, Field, Notice, P, Rows, Screen } from "../ui";
+import { Button, Choice, color, Field, Item, List, Notice, P, Rows, Screen } from "../ui";
 
 const TYPES: RequestType[] = ["money_transfer", "presence", "share_code", "bank_detail_change", "access_change", "other"];
 const FIELDS: Record<RequestType, [keyof RequestFields, Key][]> = {
@@ -54,14 +54,14 @@ export function CheckScreen({ id: given }: { id?: string }) {
   if (!who) {
     return (
       <Screen title={t("check.who")}>
-        {usable.map((l) => <Button key={l.id} label={l.name} onPress={() => setId(l.id)} testID={`who-${l.name}`} />)}
+        <List>{usable.map((l) => <Item key={l.id} label={l.name} onPress={() => setId(l.id)} testID={`who-${l.name}`} />)}</List>
       </Screen>
     );
   }
   if (!type) {
     return (
       <Screen title={t("check.what")}>
-        {TYPES.map((x) => <Button key={x} kind="plain" label={t(`check.type.${x}` as Key)} disabled={busy} onPress={() => setType(x)} testID={`type-${x}`} />)}
+        <List>{TYPES.map((x) => <Item key={x} label={t(`check.type.${x}` as Key)} disabled={busy} onPress={() => setType(x)} testID={`type-${x}`} />)}</List>
       </Screen>
     );
   }
@@ -72,9 +72,9 @@ export function CheckScreen({ id: given }: { id?: string }) {
           keyboardType={k === "amount" ? "decimal-pad" : "default"} autoCapitalize={k === "currency" ? "characters" : "sentences"} maxLength={k === "currency" ? 5 : 100} />
       ))}
       <P bold>{t("check.how")}</P>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+      <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
         {CHANNELS.filter((c) => !["slack", "web", "in_person"].includes(c)).map((c) => (
-          <Button key={c} kind={c === channel ? "brand" : "plain"} label={t(`channel.${c}` as Key)} onPress={() => setChannel(c)} />
+          <Choice key={c} chosen={c === channel} label={t(`channel.${c}` as Key)} onPress={() => setChannel(c)} />
         ))}
       </View>
       {error && <Notice tone="no">{error}</Notice>}
@@ -92,9 +92,9 @@ export function ResultScreen({ hash }: { hash: string }) {
   const name = nameOf(c.linkId);
   const left = Math.max(0, c.request.expires_at - now);
   const tone = { waiting: color.wait, confirmed: color.yes, denied: color.no, no_answer: color.wait, send_failed: color.wait }[c.status];
-  const icon = { waiting: "⏳", confirmed: "✅", denied: "⛔", no_answer: "⏳", send_failed: "⏳" }[c.status];
+  const icon = ({ waiting: "wait", confirmed: "tick", denied: "cross", no_answer: "wait", send_failed: "wait" } as const)[c.status];
   return (
-    <Screen tone={tone} title={`${icon} ${t(`result.${c.status}` as Key, { name })}`}>
+    <Screen tone={tone} icon={icon} title={t(`result.${c.status}` as Key, { name })}>
       <View accessibilityLiveRegion="assertive" testID={`status-${c.status}`}><P tone="#FFFFFF">{t(`result.${c.status}Body` as Key, { name })}</P></View>
       {c.status === "waiting" && <P tone="#FFFFFF" bold>{t("result.left", { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` })}</P>}
       <P tone="#FFFFFF" bold>{t("result.you")}</P>

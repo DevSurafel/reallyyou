@@ -45,6 +45,7 @@ Put `google-services.json` in this folder to turn on Android push. Git ignores i
 - **iOS:** apps cannot see calls, so the app cannot suggest a check during one.
 - **Android:** a call-screening app gets the number but not the caller's name, so "Bob's name from a different number" cannot be detected. The feature was skipped.
 - **Android 10 and older:** the key opens for 10 seconds after unlocking, not for one signature.
+- **Face or fingerprint only** (Settings): the PIN no longer opens the key, and adding a face or fingerprint destroys it. Turning it on or off makes a new key. It compiles and the app logic is tested, but it has not been tried on a physical phone.
 - Removing the screen lock destroys the key. You then pair with everyone again.
 
 ## Backup and restore
