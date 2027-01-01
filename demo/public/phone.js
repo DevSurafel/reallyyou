@@ -28,7 +28,7 @@ device.subscribe(async (e) => {
   }
   if (e.type === "incoming") {
     const { hash, request: r } = device.incoming.find((c) => c.hash === e.hash);
-    $("rows").replaceChildren(...Object.entries({ Amount: `${r.fields.amount} ${r.fields.currency}`, To: r.fields.payee, For: r.fields.reason, "Asked by": r.fields.requested_by })
+    $("rows").replaceChildren(...Object.entries({ Amount: `${Number(r.fields.amount).toLocaleString("en")} ${r.fields.currency}`, To: r.fields.payee, For: r.fields.reason, "Asked by": r.fields.requested_by })
       .flatMap(([k, v]) => [Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v })]));
     $("rows").hidden = false;
     const yes = await ask("Do you approve this payment?", "No, I do NOT approve", "Yes, I approve");

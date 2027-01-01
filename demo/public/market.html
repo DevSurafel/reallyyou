@@ -4,7 +4,7 @@
 <p class="soft">Demo Market is not a real shop. Almaz asked for large payments to be confirmed by someone she trusts.</p>
 <dl><dt>Amount</dt><dd id="amount"></dd><dt>To</dt><dd id="payee"></dd><dt>For</dt><dd id="reason"></dd></dl>
 <section id="link" hidden>
-  <h2>1. Link Almaz's trusted contact</h2>
+  <h2>Link Almaz's trusted contact</h2>
   <button class="b" id="invite">Make an invite</button>
   <p id="invitemsg" role="alert"></p>
   <div id="invited" hidden><section>
@@ -16,9 +16,11 @@
 <section id="verify" hidden>
   <h2>Confirm with the contact</h2>
   <reallyyou-verify start="/api/orders/7/verify" contact="Abel"></reallyyou-verify>
-  <button class="b plain" id="tamper">Demo: change the payee behind everyone's back</button>
-  <button class="b plain" id="force" hidden>Demo: cheat, and pay with the old yes</button>
   <button class="b" id="pay" disabled>Release the payment</button>
   <p class="msg" id="result" role="status" hidden></p>
+  <h2>Try to cheat</h2>
+  <p class="soft">Get a yes first. Then change the payee, and try to pay with the old yes.</p>
+  <button class="b plain" id="tamper">Secretly change the payee</button>
+  <button class="b plain" id="force" hidden>Pay anyway, with the old yes</button>
 </section>
 </main><script type="module" src="/market.js"></script></body></html>

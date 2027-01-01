@@ -24,12 +24,12 @@ test("a payment is released only for exactly what the contact approved", async (
   await expect(widget.getByRole("status")).toContainText("Abel confirmed this exact request");
 
   // The payee changes after the yes: the server must stop the payment.
-  await page.getByText("change the payee").click();
+  await page.getByText("Secretly change the payee").click();
   await expect(page.locator("#payee")).toContainText("Mallory");
   // The old green tick must not stand beside the new payee.
   await expect(widget.getByRole("status")).toHaveCount(0);
   await expect(pay).toBeDisabled();
-  await page.getByText("pay with the old yes").click();
+  await page.getByText("Pay anyway, with the old yes").click();
   await expect(page.locator("#result")).toContainText("Stopped by the server");
 
   // A fresh check of the new payee shows the contact the change, and they refuse.
