@@ -67,6 +67,7 @@ export class Device {
   private listeners = new Set<(e: DeviceEvent) => void>();
   private saving: Promise<void> = Promise.resolve();
   private processing: Promise<unknown> = Promise.resolve();
+  private closed = false;
 
   private constructor(
     private readonly signer: Signer, private readonly store: Store, private readonly relay: RelayTransport,
@@ -103,10 +104,22 @@ export class Device {
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
   }
+  /** Stops this object for good and asks the relay to delete its mailbox with everything in it. For erasing a device. */
+  async retire(): Promise<void> {
+    await this.close();
+    if (this.state.box) await this.relay.deleteMailbox(this.state.box).catch(() => undefined); // an unused mailbox expires by itself
+  }
+  /** Stops this object for good: a request still in flight can no longer write to the store. Resolves when the last save is done. */
+  async close(): Promise<void> {
+    this.closed = true;
+    this.listeners.clear();
+    await this.saving.catch(() => undefined);
+  }
   private emit(e: DeviceEvent): void {
     for (const l of this.listeners) l(e);
   }
   private save(): Promise<void> {
+    if (this.closed) return Promise.reject(new ReallyYouError("not_found", "this device is closed"));
     const s = JSON.stringify(this.state);
     this.saving = this.saving.catch(() => undefined).then(() => this.store.save(s));
     return this.saving;
@@ -263,11 +276,13 @@ export class Device {
   // ---- receiving ----
   /** Fetches and handles waiting messages. Anything that does not verify is dropped. Returns how many were handled. */
   async poll(waitSeconds = 0): Promise<number> {
+    if (this.closed) fail("not_found", "this device is closed");
     const box = await this.mailbox();
     const messages = await this.relay.fetch(box, waitSeconds);
     const run = this.processing.catch(() => undefined).then(async () => {
       let handled = 0;
       for (const m of messages) {
+        if (this.closed) break; // not acknowledged, so nothing is lost
         const events: DeviceEvent[] = [];
         try {
           await this.handle(m.blob, events);
