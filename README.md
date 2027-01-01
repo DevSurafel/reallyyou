@@ -129,4 +129,4 @@ Not built yet:
 
 Specification CC BY 4.0, libraries Apache-2.0, apps and relay AGPL-3.0: [details](LICENSES.md).
 
-Made by Surafel Diriba ([GitHub](https://github.com/DevSurafel), [website](https://devsurafel.github.io)), a software engineer in Ethiopia and founder of QEE Technologies.
+Made by Surafel Diriba ([GitHub](https://github.com/DevSurafel), [website](https://devsurafel.github.io)).
