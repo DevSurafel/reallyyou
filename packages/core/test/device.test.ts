@@ -234,7 +234,7 @@ describe("new phone", () => {
     await B.device.answer(c.hash, "yes");
     await A.device.poll();
     const { file, phrase } = A.device.exportBackup();
-    expect(file).not.toContain("Bob");
+    expect(file).not.toMatch(/Bob\\?"/); // with the quote: random base64 can spell "Bob"
     const N = await makeDevice(relay, clock);
     await expect(N.device.restoreBackup(file, newRecoveryPhrase())).rejects.toMatchObject({ code: "decrypt_failed" });
     await expect(N.device.restoreBackup("{}", "x")).rejects.toMatchObject({ code: "bad_version" });
