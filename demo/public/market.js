@@ -26,12 +26,20 @@ $("confirm").onclick = async () => {
   await refresh();
 };
 let verification = "";
+const widget = document.querySelector("reallyyou-verify");
 document.addEventListener("reallyyou-result", (e) => {
   verification = e.detail.id;
   $("pay").disabled = e.detail.status !== "confirmed"; // convenience only: the server decides
 });
-$("tamper").onclick = async () => { await post("/api/orders/7/tamper"); await refresh(); };
-$("pay").onclick = async () => {
+$("tamper").onclick = async () => {
+  await post("/api/orders/7/tamper");
+  widget.reset(); // the yes was for the old details
+  $("pay").disabled = true;
+  $("force").hidden = !verification;
+  $("result").hidden = true;
+  await refresh();
+};
+$("pay").onclick = $("force").onclick = async () => {
   const r = await post("/api/orders/7/pay", { verification });
   $("result").hidden = false;
   $("result").className = `msg ${r.ok ? "yes" : "no"}`;
